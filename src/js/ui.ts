@@ -1005,6 +1005,17 @@ export const toolTemplates = {
         </div>
         <button id="process-btn" class="hidden btn-gradient w-full mt-6">Converter para Markdown</button>
     `,
+
+  'pdf-to-word': () => `
+        <h2 class="text-2xl font-bold text-white mb-4">PDF para Word</h2>
+        <p class="mb-6 text-gray-400">Converta PDF em documento Word com texto e imagens. PDFs escaneados são automaticamente processados com OCR.</p>
+        ${createFileInputHTML({ accept: '.pdf' })}
+        <div id="file-display-area" class="mt-4 space-y-2"></div>
+        <div class="mt-4 p-3 bg-gray-900 border border-blue-500/30 text-blue-200 rounded-lg">
+            <p class="text-sm text-gray-400"><b>Recursos:</b> Extrai texto, detecta PDFs escaneados automaticamente, inclui imagens das páginas.</p>
+        </div>
+        <button id="process-btn" class="hidden btn-gradient w-full mt-6">Converter para Word</button>
+    `,
   'txt-to-pdf': () => `
         <h2 class="text-2xl font-bold text-white mb-4">Texto para PDF</h2>
         <p class="mb-6 text-gray-400">Digite ou cole seu texto abaixo e converta para PDF com formatação personalizada.</p>

@@ -47,6 +47,7 @@ export const simpleTools = [
   'decrypt',
   'change-permissions',
   'pdf-to-markdown',
+  'pdf-to-word',
   'word-to-pdf',
 ];
 

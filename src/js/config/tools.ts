@@ -246,6 +246,12 @@ export const categories = [
         icon: 'palette',
         subtitle: 'Converter todas as cores para preto e branco.',
       },
+      {
+        id: 'pdf-to-word',
+        name: 'PDF para Word',
+        icon: 'file-text',
+        subtitle: 'Converter PDF em documento Word com texto e imagens.',
+      },
       // { id: 'pdf-to-markdown', name: 'PDF to Markdown', icon: 'file-pen', subtitle: 'Extract text into a Markdown file.' },
     ],
   },
