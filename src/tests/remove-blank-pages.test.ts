@@ -151,7 +151,7 @@ describe('Remove Blank Pages Tool', () => {
     await setupRemoveBlankPagesTool();
     await removeBlankPages();
 
-    expect(ui.showLoader).toHaveBeenCalledWith('Removing blank pages...');
+    expect(ui.showLoader).toHaveBeenCalledWith('Removendo páginas em branco...');
     expect(PDFDocument.create).toHaveBeenCalled();
     expect(mockNewDoc.copyPages).toHaveBeenCalled();
     expect(mockNewDoc.addPage).toHaveBeenCalled();
@@ -175,8 +175,8 @@ describe('Remove Blank Pages Tool', () => {
     await removeBlankPages();
 
     expect(ui.showAlert).toHaveBeenCalledWith(
-      'No Content Found',
-      expect.stringContaining('All pages were identified as blank')
+      'Nenhum Conteúdo Encontrado',
+      expect.stringContaining('Todas as páginas foram identificadas como em branco')
     );
     expect(helpers.downloadFile).not.toHaveBeenCalled();
   });
@@ -196,8 +196,8 @@ describe('Remove Blank Pages Tool', () => {
     await removeBlankPages();
 
     expect(ui.showAlert).toHaveBeenCalledWith(
-      'No Pages Removed',
-      'No pages were identified as blank at the current sensitivity level.'
+      'Nenhuma Página Removida',
+      expect.stringContaining('Nenhuma página foi identificada como em branco')
     );
     expect(helpers.downloadFile).not.toHaveBeenCalled();
   });

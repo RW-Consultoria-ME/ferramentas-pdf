@@ -69,7 +69,7 @@ export async function addBlankPage() {
     );
   } catch (e) {
     console.error(e);
-    showAlert('Erro', `Não foi possível adicionar a página${pageCount > 1 ? 's' : ''} em branco.`);
+    showAlert('Erro', `Não foi possível adicionar ${pageCount > 1 ? 'as páginas' : 'a página'} em branco.`);
   } finally {
     hideLoader();
   }

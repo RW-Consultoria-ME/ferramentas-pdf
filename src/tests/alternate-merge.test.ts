@@ -68,7 +68,7 @@ describe('Alternate Merge Tool', () => {
     it('should initialize UI and load PDF files', async () => {
       await setupAlternateMergeTool();
 
-      expect(ui.showLoader).toHaveBeenCalledWith('Loading PDF documents...');
+      expect(ui.showLoader).toHaveBeenCalledWith('Carregando documentos PDF...');
       expect(ui.hideLoader).toHaveBeenCalled();
       expect(PDFDocument.load).toHaveBeenCalledTimes(2);
       expect(document.querySelectorAll('#alternate-file-list li').length).toBe(
@@ -84,8 +84,8 @@ describe('Alternate Merge Tool', () => {
       await setupAlternateMergeTool();
 
       expect(ui.showAlert).toHaveBeenCalledWith(
-        'Error',
-        expect.stringContaining('Failed to load one or more PDF files')
+        'Erro',
+        expect.stringContaining('Falha ao carregar um ou mais arquivos PDF')
       );
       expect(ui.hideLoader).toHaveBeenCalled();
     });
@@ -104,8 +104,8 @@ describe('Alternate Merge Tool', () => {
       await alternateMerge();
 
       expect(ui.showAlert).toHaveBeenCalledWith(
-        'Not Enough Files',
-        expect.stringContaining('Please upload at least two PDF files')
+        'Nenhum arquivo',
+        expect.stringContaining('Por favor, carregue pelo menos dois arquivos PDF')
       );
     });
 
@@ -137,15 +137,15 @@ describe('Alternate Merge Tool', () => {
       await alternateMerge();
 
       expect(ui.showLoader).toHaveBeenCalledWith(
-        expect.stringContaining('Alternating')
+        expect.stringContaining('Alternando')
       );
       expect(mockCopyPages).toHaveBeenCalled();
       expect(mockAddPage).toHaveBeenCalled();
       expect(mockSave).toHaveBeenCalled();
       expect(helpers.downloadFile).toHaveBeenCalled();
       expect(ui.showAlert).toHaveBeenCalledWith(
-        'Success',
-        expect.stringContaining('mixed successfully')
+        'Sucesso',
+        expect.stringContaining('misturados com sucesso')
       );
       expect(ui.hideLoader).toHaveBeenCalled();
     });
@@ -161,8 +161,8 @@ describe('Alternate Merge Tool', () => {
       await alternateMerge();
 
       expect(ui.showAlert).toHaveBeenCalledWith(
-        'Error',
-        expect.stringContaining('An error occurred while mixing')
+        'Erro',
+        expect.stringContaining('Ocorreu um erro ao misturar')
       );
       expect(ui.hideLoader).toHaveBeenCalled();
     });

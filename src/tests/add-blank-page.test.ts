@@ -68,8 +68,8 @@ describe('Add Blank Page Tool', () => {
       await addBlankPage();
 
       expect(ui.showAlert).toHaveBeenCalledWith(
-        'Invalid Input',
-        'Please enter a page number.'
+        'Número de Página Inválido',
+        'Por favor, insira um número de página.'
       );
       expect(ui.showLoader).not.toHaveBeenCalled();
     });
@@ -83,8 +83,8 @@ describe('Add Blank Page Tool', () => {
       await addBlankPage();
 
       expect(ui.showAlert).toHaveBeenCalledWith(
-        'Invalid Input',
-        'Please enter the number of pages to insert.'
+        'Número de Páginas Inválido',
+        'Por favor, insira o número de páginas a inserir.'
       );
       expect(ui.showLoader).not.toHaveBeenCalled();
     });
@@ -98,8 +98,8 @@ describe('Add Blank Page Tool', () => {
       await addBlankPage();
 
       expect(ui.showAlert).toHaveBeenCalledWith(
-        'Invalid Input',
-        'Please enter a number between 0 and 5.'
+        'Número de Página Inválido',
+        'Por favor, insira um número de página entre 0 e 5.'
       );
     });
 
@@ -112,8 +112,8 @@ describe('Add Blank Page Tool', () => {
       await addBlankPage();
 
       expect(ui.showAlert).toHaveBeenCalledWith(
-        'Invalid Input',
-        'Please enter a number between 0 and 5.'
+        'Número de Página Inválido',
+        'Por favor, insira um número de página entre 0 e 5.'
       );
     });
 
@@ -126,8 +126,8 @@ describe('Add Blank Page Tool', () => {
       await addBlankPage();
 
       expect(ui.showAlert).toHaveBeenCalledWith(
-        'Invalid Input',
-        'Please enter a valid number of pages (1 or more).'
+        'Número de Páginas Inválido',
+        'Por favor, insira um número válido de páginas (1 ou mais).'
       );
     });
 
@@ -140,8 +140,8 @@ describe('Add Blank Page Tool', () => {
       await addBlankPage();
 
       expect(ui.showAlert).toHaveBeenCalledWith(
-        'Invalid Input',
-        'Please enter a valid number of pages (1 or more).'
+        'Número de Páginas Inválido',
+        'Por favor, insira um número válido de páginas (1 ou mais).'
       );
     });
   });
@@ -156,7 +156,7 @@ describe('Add Blank Page Tool', () => {
 
       await addBlankPage();
 
-      expect(ui.showLoader).toHaveBeenCalledWith('Adding 1 blank page...');
+      expect(ui.showLoader).toHaveBeenCalledWith('Adicionando 1 página em branco...');
       expect(PDFLibDocument.create).toHaveBeenCalled();
       // Should add 1 blank page + 5 existing pages = 6 total calls
       expect(mockNewDoc.addPage).toHaveBeenCalledTimes(6);
@@ -177,7 +177,7 @@ describe('Add Blank Page Tool', () => {
 
       await addBlankPage();
 
-      expect(ui.showLoader).toHaveBeenCalledWith('Adding 1 blank page...');
+      expect(ui.showLoader).toHaveBeenCalledWith('Adicionando 1 página em branco...');
       expect(mockNewDoc.copyPages).toHaveBeenCalledWith(state.pdfDoc, [0, 1]);
       // Should add 1 blank page + 5 existing pages = 6 total calls
       expect(mockNewDoc.addPage).toHaveBeenCalledTimes(6);
@@ -224,7 +224,7 @@ describe('Add Blank Page Tool', () => {
 
       await addBlankPage();
 
-      expect(ui.showLoader).toHaveBeenCalledWith('Adding 3 blank pages...');
+      expect(ui.showLoader).toHaveBeenCalledWith('Adicionando 3 páginas em branco...');
       // Should add 3 blank pages + 5 existing pages = 8 total calls
       expect(mockNewDoc.addPage).toHaveBeenCalledTimes(8);
       expect(helpers.downloadFile).toHaveBeenCalledWith(
@@ -241,7 +241,7 @@ describe('Add Blank Page Tool', () => {
 
       await addBlankPage();
 
-      expect(ui.showLoader).toHaveBeenCalledWith('Adding 5 blank pages...');
+      expect(ui.showLoader).toHaveBeenCalledWith('Adicionando 5 páginas em branco...');
       expect(mockNewDoc.copyPages).toHaveBeenCalledWith(state.pdfDoc, [0, 1]);
       // Should add 5 blank pages + 5 existing pages = 10 total calls
       expect(mockNewDoc.addPage).toHaveBeenCalledTimes(10);
@@ -263,7 +263,7 @@ describe('Add Blank Page Tool', () => {
 
       await addBlankPage();
 
-      expect(ui.showLoader).toHaveBeenCalledWith('Adding 2 blank pages...');
+      expect(ui.showLoader).toHaveBeenCalledWith('Adicionando 2 páginas em branco...');
       expect(mockNewDoc.copyPages).toHaveBeenCalledWith(
         state.pdfDoc,
         [0, 1, 2, 3, 4]
@@ -292,8 +292,8 @@ describe('Add Blank Page Tool', () => {
       await addBlankPage();
 
       expect(ui.showAlert).toHaveBeenCalledWith(
-        'Error',
-        'Could not add blank page.'
+        'Erro',
+        'Não foi possível adicionar a página em branco.'
       );
       expect(ui.hideLoader).toHaveBeenCalled();
     });
@@ -309,8 +309,8 @@ describe('Add Blank Page Tool', () => {
       await addBlankPage();
 
       expect(ui.showAlert).toHaveBeenCalledWith(
-        'Error',
-        'Could not add blank page.'
+        'Erro',
+        'Não foi possível adicionar a página em branco.'
       );
       expect(ui.hideLoader).toHaveBeenCalled();
     });
@@ -326,8 +326,8 @@ describe('Add Blank Page Tool', () => {
       await addBlankPage();
 
       expect(ui.showAlert).toHaveBeenCalledWith(
-        'Error',
-        'Could not add blank page.'
+        'Erro',
+        'Não foi possível adicionar a página em branco.'
       );
       expect(ui.hideLoader).toHaveBeenCalled();
     });
@@ -359,7 +359,7 @@ describe('Add Blank Page Tool', () => {
 
       await addBlankPage();
 
-      expect(ui.showLoader).toHaveBeenCalledWith('Adding 100 blank pages...');
+      expect(ui.showLoader).toHaveBeenCalledWith('Adicionando 100 páginas em branco...');
       // Should add 100 blank pages + 5 existing pages = 105 total calls
       expect(mockNewDoc.addPage).toHaveBeenCalledTimes(105);
       expect(helpers.downloadFile).toHaveBeenCalledWith(

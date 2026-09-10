@@ -76,7 +76,7 @@ describe('reversePages - multi PDF support', () => {
   it('should handle empty PDF list gracefully', async () => {
     state.files = [];
     await reversePages();
-    expect(ui.showAlert).toHaveBeenCalledWith('Error', 'PDF not loaded.');
+    expect(ui.showAlert).toHaveBeenCalledWith('Erro', 'Nenhum PDF foi carregado.');
   });
 
   it('should handle PDF creation errors', async () => {
@@ -94,8 +94,8 @@ describe('reversePages - multi PDF support', () => {
     await reversePages();
 
     expect(ui.showAlert).toHaveBeenCalledWith(
-      'Error',
-      'Could not reverse the PDF pages.'
+      'Erro',
+      'Não foi possível reverter as páginas do PDF.'
     );
     expect(ui.hideLoader).toHaveBeenCalled();
   });
@@ -113,8 +113,8 @@ describe('reversePages - multi PDF support', () => {
     await reversePages();
 
     expect(ui.showAlert).toHaveBeenCalledWith(
-      'Error',
-      'Could not reverse the PDF pages.'
+      'Erro',
+      'Não foi possível reverter as páginas do PDF.'
     );
     expect(ui.hideLoader).toHaveBeenCalled();
   });
@@ -132,8 +132,8 @@ describe('reversePages - multi PDF support', () => {
     await reversePages();
 
     expect(ui.showAlert).toHaveBeenCalledWith(
-      'Error',
-      'Could not reverse the PDF pages.'
+      'Erro',
+      'Não foi possível reverter as páginas do PDF.'
     );
     expect(ui.hideLoader).toHaveBeenCalled();
   });

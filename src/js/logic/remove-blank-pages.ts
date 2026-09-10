@@ -142,7 +142,7 @@ export async function removeBlankPages() {
       hideLoader();
       showAlert(
         'Nenhum Conteúdo Encontrado',
-        'Nenhuma página foi identificada como em branco no nível de sensibilidade atual. Nenhum novo arquivo foi criado. Tente diminuir a sensibilidade se você acredita que este é um erro.'
+        'Todas as páginas foram identificadas como em branco no nível de sensibilidade atual. Nenhum novo arquivo foi criado. Tente diminuir a sensibilidade se você acredita que este é um erro.'
       );
       return;
     }
