@@ -66,6 +66,7 @@ import { linearizePdf } from './linearize.js';
 import { addAttachments, setupAddAttachmentsTool } from './add-attachments.js';
 import { sanitizePdf } from './sanitize-pdf.js';
 import { removeRestrictions } from './remove-restrictions.js';
+import { renamePdfs, setupRenamePdfsTool } from './rename-pdfs.js';
 
 export const toolLogic = {
   merge: { process: merge, setup: setupMergeTool },
@@ -141,4 +142,5 @@ export const toolLogic = {
     setup: setupAddAttachmentsTool,
   },
   'sanitize-pdf': sanitizePdf,
+  'rename-pdfs': { process: renamePdfs, setup: setupRenamePdfsTool },
 };

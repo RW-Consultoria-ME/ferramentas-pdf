@@ -11,12 +11,18 @@ const init = () => {
     import.meta.url
   ).toString();
 
+  // Desktop (Electron): layout compacto, sem marketing, foco nas ferramentas.
+  const isDesktop = /Electron/i.test(navigator.userAgent);
+  if (isDesktop) {
+    document.body.classList.add('is-desktop');
+  }
+
   // Handle simple mode - mostrar somente as ferramentas
-  if (__SIMPLE_MODE__) {
+  if (__SIMPLE_MODE__ || isDesktop) {
     const hideBrandingSections = () => {
-      // Ocultar completamente a navegação
+      // Ocultar completamente a navegação (no desktop ela fica como "Início")
       const nav = document.querySelector('nav');
-      if (nav) {
+      if (nav && !isDesktop) {
         nav.style.display = 'none';
       }
 
@@ -65,18 +71,20 @@ const init = () => {
         (divider as HTMLElement).style.display = 'none';
       });
 
-      document.title = 'Ferramentas PDF';
+      document.title = isDesktop ? 'RW PDF' : 'Ferramentas PDF';
 
       const toolsHeader = document.getElementById('tools-header');
       if (toolsHeader) {
         const title = toolsHeader.querySelector('h2');
         const subtitle = toolsHeader.querySelector('p');
         if (title) {
-          title.textContent = 'Ferramentas PDF';
+          title.textContent = isDesktop ? 'RW PDF' : 'Ferramentas PDF';
           title.className = 'text-4xl md:text-5xl font-bold text-white mb-3';
         }
         if (subtitle) {
-          subtitle.textContent = 'Selecione uma ferramenta para começar';
+          subtitle.textContent = isDesktop
+            ? 'Escolha uma ferramenta. Tudo roda neste computador: nenhum arquivo é enviado para a internet.'
+            : 'Selecione uma ferramenta para começar';
           subtitle.className = 'text-lg text-gray-400';
         }
       }
@@ -109,6 +117,9 @@ const init = () => {
       toolCard.className =
         'tool-card bg-gray-800 rounded-xl p-4 cursor-pointer flex flex-col items-center justify-center text-center';
       toolCard.dataset.toolId = tool.id;
+      toolCard.tabIndex = 0;
+      toolCard.setAttribute('role', 'button');
+      if (tool.subtitle) toolCard.title = tool.subtitle;
 
       const icon = document.createElement('i');
       icon.className = 'w-10 h-10 mb-3 text-indigo-400';
@@ -160,6 +171,14 @@ const init = () => {
 
       group.classList.toggle('hidden', visibleToolsInCategory === 0);
     });
+
+    const noResults = document.getElementById('no-results');
+    if (noResults) {
+      const anyVisible = Array.from(categoryGroups).some(
+        (g) => !g.classList.contains('hidden')
+      );
+      noResults.classList.toggle('hidden', anyVisible);
+    }
   });
 
   window.addEventListener('keydown', function (e) {
@@ -171,6 +190,24 @@ const init = () => {
     if (isCtrlK || isCmdK) {
       e.preventDefault();
       searchBar.focus();
+    }
+
+    if (key === 'escape') {
+      const alertOpen = !dom.alertModal.classList.contains('hidden');
+      const loaderOpen = !dom.loaderModal.classList.contains('hidden');
+      if (alertOpen) {
+        hideAlert();
+        return;
+      }
+      if (loaderOpen) return;
+      if (document.activeElement === searchBar) {
+        (searchBar as HTMLInputElement).value = '';
+        searchBar.dispatchEvent(new Event('input'));
+        return;
+      }
+      if (!dom.toolInterface.classList.contains('hidden')) {
+        switchView('grid');
+      }
     }
   });
 
@@ -185,12 +222,18 @@ const init = () => {
       : 'Ctrl + K';
   }
 
-  dom.toolGrid.addEventListener('click', (e) => {
-    // @ts-expect-error TS(2339) FIXME: Property 'closest' does not exist on type 'EventTa... Remove this comment to see the full error message
-    const card = e.target.closest('.tool-card');
+  const openCardFromEvent = (e: Event) => {
+    const card = (e.target as HTMLElement).closest('.tool-card') as HTMLElement;
     if (card) {
       const toolId = card.dataset.toolId;
       setupToolInterface(toolId);
+    }
+  };
+  dom.toolGrid.addEventListener('click', openCardFromEvent);
+  dom.toolGrid.addEventListener('keydown', (e: KeyboardEvent) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openCardFromEvent(e);
     }
   });
   dom.backToGridBtn.addEventListener('click', () => switchView('grid'));

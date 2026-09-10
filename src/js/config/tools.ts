@@ -367,6 +367,12 @@ export const categories = [
         subtitle: 'Empacotar múltiplos arquivos PDF em um arquivo ZIP.',
       },
       {
+        id: 'rename-pdfs',
+        name: 'Renomear PDFs em Lote',
+        icon: 'file-pen-line',
+        subtitle: 'Renomear vários PDFs usando uma lista TXT, CSV ou Excel.',
+      },
+      {
         id: 'compare-pdfs',
         name: 'Comparar PDFs',
         icon: 'git-compare',

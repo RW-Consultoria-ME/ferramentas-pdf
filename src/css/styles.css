@@ -561,3 +561,133 @@ details[open] > summary .icon {
 .text-indigo-300 { color: var(--color-secondary) !important; }
 .hover\:bg-gray-700:hover { background-color: var(--color-surface-light) !important; }
 .border-indigo-500\/30 { border-color: rgba(128, 90, 213, 0.3) !important; }
+
+/* ---------------------------------------------------------------------- */
+/* Guia didático: "Como usar" na home e marcadores de passo nas ferramentas */
+/* ---------------------------------------------------------------------- */
+.how-it-works {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+  max-width: 56rem;
+  margin: 1.5rem auto 0;
+  text-align: left;
+  list-style: none;
+  padding: 0;
+}
+
+.how-it-works li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  background-color: rgba(74, 85, 104, 0.35);
+  border: 1px solid rgba(113, 128, 150, 0.4);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+}
+
+.how-it-works strong {
+  display: block;
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+.how-it-works span:not(.how-it-works__num) {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+.how-it-works__num,
+.step-badge__num {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-image: linear-gradient(to bottom, var(--color-primary), var(--color-primary-dark));
+  color: #fff;
+  font-weight: 700;
+  border-radius: 9999px;
+}
+
+.how-it-works__num {
+  width: 2rem;
+  height: 2rem;
+  font-size: 0.9rem;
+}
+
+.tool-guide-header {
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-surface);
+}
+
+.tool-guide-header__crumb {
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+  font-weight: 600;
+}
+
+.tool-guide-header__subtitle {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin-top: 0.25rem;
+}
+
+.step-badge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.step-badge__num {
+  font-size: 0.7rem;
+  padding: 0.2rem 0.6rem;
+  white-space: nowrap;
+}
+
+.step-badge__text {
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.step-badge__hint {
+  flex-basis: 100%;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+.tool-card:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+#process-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Desktop (Electron): tela menor, menos respiro, mais conteúdo visível */
+body.is-desktop #app {
+  padding-top: 1rem;
+}
+
+body.is-desktop #tools-header {
+  margin-bottom: 1.5rem;
+}
+
+body.is-desktop .tool-card {
+  padding: 0.85rem;
+}
+
+body.is-desktop .tool-card h3 {
+  font-size: 0.9rem;
+}
+
+body.is-desktop #tool-interface {
+  max-width: 64rem;
+}

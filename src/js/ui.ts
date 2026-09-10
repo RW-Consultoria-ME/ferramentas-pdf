@@ -18,6 +18,7 @@ export const dom = {
   alertTitle: document.getElementById('alert-title'),
   alertMessage: document.getElementById('alert-message'),
   alertOkBtn: document.getElementById('alert-ok'),
+  alertIcon: document.getElementById('alert-icon'),
   heroSection: document.getElementById('hero-section'),
   featuresSection: document.getElementById('features-section'),
   toolsHeader: document.getElementById('tools-header'),
@@ -40,11 +41,29 @@ export const hideLoader = () => dom.loaderModal.classList.add('hidden');
 
 // (removido: usar i18n)
 
+const alertIconFor = (title: string) => {
+  const t = title.toLowerCase();
+  if (t.startsWith('sucesso') || t.includes('concluído') || t === 'pronto') {
+    return { icon: 'check-circle-2', cls: 'text-green-400' };
+  }
+  if (t.startsWith('erro') || t.includes('falha') || t.includes('inválid')) {
+    return { icon: 'alert-circle', cls: 'text-red-400' };
+  }
+  return { icon: 'info', cls: 'text-indigo-300' };
+};
+
 export const showAlert = (title: any, message: any) => {
   const displayTitle = tTitle(title);
   dom.alertTitle.textContent = displayTitle;
   dom.alertMessage.textContent = tMessage(message);
+  if (dom.alertIcon) {
+    const { icon, cls } = alertIconFor(String(displayTitle));
+    dom.alertIcon.className = `mx-auto w-12 h-12 mb-3 ${cls}`;
+    dom.alertIcon.innerHTML = `<i data-lucide="${icon}" class="w-12 h-12"></i>`;
+    createIcons({ icons });
+  }
   dom.alertModal.classList.remove('hidden');
+  dom.alertOkBtn?.focus();
 };
 
 export const hideAlert = () => dom.alertModal.classList.add('hidden');
@@ -226,20 +245,26 @@ export const renderPageThumbnails = async (toolId: any, pdfDoc: any) => {
 export const renderFileDisplay = (container: any, files: any) => {
   container.textContent = '';
   if (files.length > 0) {
-    files.forEach((file: any) => {
+    files.forEach((file: any, index: number) => {
       const fileDiv = document.createElement('div');
       fileDiv.className =
         'flex items-center justify-between bg-gray-700 p-3 rounded-lg text-sm';
 
+      const indexSpan = document.createElement('span');
+      indexSpan.className =
+        'flex-shrink-0 mr-3 w-6 h-6 rounded-full bg-gray-900 text-gray-300 text-xs flex items-center justify-center';
+      indexSpan.textContent = String(index + 1);
+
       const nameSpan = document.createElement('span');
-      nameSpan.className = 'truncate font-medium text-gray-200';
+      nameSpan.className = 'truncate font-medium text-gray-200 flex-1';
       nameSpan.textContent = file.name;
+      nameSpan.title = file.name;
 
       const sizeSpan = document.createElement('span');
       sizeSpan.className = 'flex-shrink-0 ml-4 text-gray-400';
       sizeSpan.textContent = formatBytes(file.size);
 
-      fileDiv.append(nameSpan, sizeSpan);
+      fileDiv.append(indexSpan, nameSpan, sizeSpan);
       container.appendChild(fileDiv);
     });
   }
@@ -257,8 +282,8 @@ const createFileInputHTML = (options = {}) => {
         <div id="drop-zone" class="relative flex flex-col items-center justify-center w-full h-48 border-2 border-dashed border-gray-600 rounded-xl cursor-pointer bg-gray-900 hover:bg-gray-700 transition-colors duration-300">
             <div class="flex flex-col items-center justify-center pt-5 pb-6">
                 <i data-lucide="upload-cloud" class="w-10 h-10 mb-3 text-gray-400"></i>
-                <p class="mb-2 text-sm text-gray-400"><span class="font-semibold">Clique para selecionar um arquivo</span> ou arraste e solte</p>
-                <p class="text-xs text-gray-500">${multiple ? 'PDFs ou Imagens' : 'Um único arquivo PDF'}</p>
+                <p class="mb-2 text-sm text-gray-400"><span class="font-semibold">${multiple ? 'Clique para selecionar os arquivos' : 'Clique para selecionar um arquivo'}</span> ou arraste e solte</p>
+                <p class="text-xs text-gray-500">${multiple ? 'Vários arquivos permitidos. A ordem escolhida aqui é a ordem usada pela ferramenta.' : 'Um único arquivo PDF'}</p>
                 <p class="text-xs text-gray-500">Seus arquivos nunca saem do seu dispositivo.</p>
             </div>
             <input id="file-input" type="file" class="absolute top-0 left-0 w-full h-full opacity-0 cursor-pointer" ${multiple} accept="${acceptedFiles}">
@@ -635,6 +660,42 @@ export const toolTemplates = {
         ${createFileInputHTML({ multiple: true, showControls: true })}
         <div id="file-display-area" class="mt-4 space-y-2"></div>
         <button id="process-btn" class="btn-gradient w-full mt-6">Criar Arquivo ZIP</button>
+    `,
+
+  'rename-pdfs': () => `
+        <h2 class="text-2xl font-bold text-white mb-4">Renomear PDFs em Lote</h2>
+        <p class="mb-6 text-gray-400">Envie os PDFs na ordem desejada e uma lista com os novos nomes. O arquivo 1 recebe o nome 1, o arquivo 2 recebe o nome 2, e assim por diante. A extensão original é mantida.</p>
+        ${createFileInputHTML({ multiple: true, showControls: true })}
+        <div id="file-display-area" class="mt-4 space-y-2"></div>
+
+        <div id="rename-options" class="mt-8">
+            <h3 class="text-lg font-semibold text-white mb-3">Lista de novos nomes</h3>
+            <div class="p-3 bg-gray-900 rounded-lg border border-gray-700 mb-3">
+                <ul class="list-disc list-inside text-xs text-gray-400 space-y-1">
+                    <li><strong class="text-white">TXT:</strong> um nome por linha.</li>
+                    <li><strong class="text-white">CSV / Excel (.xlsx):</strong> primeira linha é o cabeçalho; escolha a coluna com os nomes.</li>
+                    <li>A quantidade de nomes precisa ser igual à quantidade de PDFs.</li>
+                </ul>
+            </div>
+            <label for="rename-names-input" class="w-full flex justify-center items-center px-6 py-6 bg-gray-900 text-gray-400 rounded-lg border-2 border-dashed border-gray-600 hover:bg-gray-800 hover:border-gray-500 cursor-pointer transition-colors">
+                <div class="text-center">
+                    <i data-lucide="list-ordered" class="mx-auto w-8 h-8 mb-2"></i>
+                    <span id="rename-names-file-label" class="block text-sm font-medium">Clique para enviar a lista de nomes</span>
+                    <span class="mt-1 block text-xs">.txt, .csv ou .xlsx</span>
+                </div>
+                <input id="rename-names-input" type="file" class="sr-only" accept=".txt,.csv,.xlsx,.xlsm,text/plain,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+            </label>
+
+            <div id="rename-column-wrap" class="hidden mt-4">
+                <label for="rename-column-select" class="block text-sm font-medium text-gray-300 mb-1">Coluna com os nomes</label>
+                <select id="rename-column-select" class="w-full bg-gray-900 border border-gray-700 text-white rounded-lg px-3 py-2"></select>
+            </div>
+
+            <p id="rename-status" class="text-sm mt-2"></p>
+            <div id="rename-preview"></div>
+        </div>
+
+        <button id="process-btn" class="btn-gradient w-full mt-6">Renomear & Baixar</button>
     `,
 
   'edit-metadata': () => `

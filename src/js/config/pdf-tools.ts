@@ -54,6 +54,7 @@ export const simpleTools = [
 export const multiFileTools = [
   'merge',
   'pdf-to-zip',
+  'rename-pdfs',
   'jpg-to-pdf',
   'png-to-pdf',
   'webp-to-pdf',

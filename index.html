@@ -160,6 +160,30 @@
           Comece com as <span class="marker-slanted ml-2"> Ferramentas</span>
         </h2>
         <p class="text-gray-400">Clique em uma ferramenta para abrir o seletor de arquivos</p>
+
+        <ol id="how-it-works" class="how-it-works" aria-label="Como usar">
+          <li>
+            <span class="how-it-works__num">1</span>
+            <div>
+              <strong>Escolha a ferramenta</strong>
+              <span>Use a busca ou navegue pelas categorias abaixo.</span>
+            </div>
+          </li>
+          <li>
+            <span class="how-it-works__num">2</span>
+            <div>
+              <strong>Envie seus arquivos</strong>
+              <span>Clique ou arraste. Nada é enviado para a internet.</span>
+            </div>
+          </li>
+          <li>
+            <span class="how-it-works__num">3</span>
+            <div>
+              <strong>Processe e baixe</strong>
+              <span>Clique no botão final. O resultado é baixado na hora.</span>
+            </div>
+          </li>
+        </ol>
       </div>
 
       <div id="grid-view">
@@ -186,6 +210,10 @@
           id="tool-grid"
           class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6"
         ></div>
+        <p id="no-results" class="hidden text-center text-gray-400 py-12">
+          Nenhuma ferramenta encontrada. Tente outro termo, como
+          <em>mesclar</em>, <em>dividir</em> ou <em>renomear</em>.
+        </p>
       </div>
 
       <div
@@ -198,6 +226,7 @@
         >
           <i data-lucide="arrow-left" class="cursor-pointer"></i>
           <span class="cursor-pointer"> Voltar às Ferramentas </span>
+          <kbd class="ml-2 text-xs bg-gray-900 text-gray-400 px-1.5 py-0.5 rounded hidden sm:inline">Esc</kbd>
         </button>
         <div id="tool-content"></div>
       </div>
@@ -223,11 +252,12 @@
         <div
           class="bg-gray-800 max-w-sm w-full p-6 rounded-lg border border-gray-700 shadow-xl text-center"
         >
+          <div id="alert-icon" class="mx-auto w-12 h-12 mb-3"></div>
           <h3 id="alert-title" class="text-xl font-bold text-white mb-2">
-            Alert
+            Aviso
           </h3>
           <p id="alert-message" class="text-gray-300 mb-6 whitespace-pre-line">
-            This is an alert message.
+            Mensagem de aviso.
           </p>
           <button
             id="alert-ok"

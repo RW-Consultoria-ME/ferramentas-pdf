@@ -25,6 +25,7 @@ O RW PDF oferece um conjunto completo de ferramentas para lidar com PDFs.
 | Nome da Ferramenta        | Descrição                                                                      |
 | :------------------------ | :----------------------------------------------------------------------------- |
 | **Mesclar PDFs**          | Combinar múltiplos arquivos PDF em um só.                                     |
+| **Renomear PDFs em Lote** | Renomear vários PDFs de uma vez usando lista TXT, CSV ou Excel (.xlsx).       |
 | **Dividir PDFs**          | Extrair páginas específicas ou dividir um documento em arquivos menores.      |
 | **Organizar Páginas**     | Reordenar, duplicar ou excluir páginas com uma interface simples de arrastar. |
 | **Extrair Páginas**       | Salvar um intervalo específico de páginas como um novo PDF.                   |
