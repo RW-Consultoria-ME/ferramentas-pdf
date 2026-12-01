@@ -11,6 +11,7 @@ import {
 } from './utils/preferences.js';
 import { toolKeywords } from './config/tool-keywords.js';
 import { matchesSearch, normalizeText } from './utils/search.js';
+import { setupDownloadLinks } from './utils/desktop-download.js';
 import '../css/styles.css';
 
 const init = () => {
@@ -55,6 +56,13 @@ const init = () => {
         'Clique no botão final e escolha onde salvar o resultado.';
     }
   }
+
+  // Versão web: link para baixar o app desktop (no próprio app não aparece).
+  if (!isDesktop) setupDownloadLinks();
+
+  // Rodapé: ano sempre atual, sem precisar editar o HTML a cada virada.
+  const yearEl = document.getElementById('current-year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   dom.toolGrid.textContent = '';
 

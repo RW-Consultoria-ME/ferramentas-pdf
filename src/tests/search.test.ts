@@ -77,3 +77,36 @@ describe('error cause', () => {
     );
   });
 });
+
+describe('desktop download link', () => {
+  const base =
+    'https://github.com/RW-Consultoria-ME/ferramentas-pdf/releases/download/';
+
+  it('picks the .exe of the latest release from this repository', async () => {
+    const { pickInstaller } = await import('@/js/utils/desktop-download');
+    expect(
+      pickInstaller({
+        tag_name: 'v4.0.0',
+        assets: [
+          { name: 'latest.yml', browser_download_url: base + 'v4.0.0/latest.yml' },
+          {
+            name: 'RWPDF-Setup-4.0.0.exe',
+            browser_download_url: base + 'v4.0.0/RWPDF-Setup-4.0.0.exe',
+          },
+        ],
+      })
+    ).toEqual({ url: base + 'v4.0.0/RWPDF-Setup-4.0.0.exe', version: '4.0.0' });
+  });
+
+  it('falls back when there is no installer or the file is hosted elsewhere', async () => {
+    const { pickInstaller } = await import('@/js/utils/desktop-download');
+    expect(pickInstaller(null)).toBeNull();
+    expect(pickInstaller({ tag_name: 'v1', assets: [] })).toBeNull();
+    expect(
+      pickInstaller({
+        tag_name: 'v1',
+        assets: [{ name: 'app.exe', browser_download_url: 'https://example.com/app.exe' }],
+      })
+    ).toBeNull();
+  });
+});
