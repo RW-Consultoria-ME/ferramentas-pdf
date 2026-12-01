@@ -788,3 +788,23 @@ body.is-desktop #tool-interface {
 .result-note--warn {
   color: #f6e05e;
 }
+
+/* Desktop e modo simples: só as ferramentas, sem seções de divulgação */
+.hide-branding #hero-section,
+.hide-branding #features-section,
+.hide-branding #security-compliance-section,
+.hide-branding #faq-accordion,
+.hide-branding #testimonials-section,
+.hide-branding #support-section,
+.hide-branding footer,
+.hide-branding .section-divider {
+  display: none !important;
+}
+
+.hide-branding:not(.is-desktop) nav {
+  display: none !important;
+}
+
+.hide-branding #app {
+  padding-top: 1rem;
+}

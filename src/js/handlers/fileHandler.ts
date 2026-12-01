@@ -40,7 +40,7 @@ async function handleSinglePdfUpload(toolId, file) {
     ) {
       showAlert(
         'PDF Protegido',
-        'Este PDF está protegido por senha. Por favor, use a ferramenta Decrypt ou Change Permissions primeiro.'
+        'Este PDF está protegido por senha. Abra-o primeiro na ferramenta "Descriptografar PDF" (ou "Remover Restrições") e depois volte aqui.'
       );
       switchView('grid');
       return;
@@ -482,7 +482,7 @@ async function handleMultiFileUpload(toolId) {
         encryptedPDFFileNames.push(encryptedPDF.file.name);
       });
 
-      const errorMessage = `PDFs encontrados protegidos por senha\n\nPor favor, use as ferramentas Decrypt ou Change Permissions nesses arquivos primeiro:\n\n${encryptedPDFFileNames.join('\n')}`;
+      const errorMessage = `PDFs encontrados protegidos por senha\n\nAbra estes arquivos primeiro na ferramenta "Descriptografar PDF" (ou "Remover Restrições") e depois volte aqui:\n\n${encryptedPDFFileNames.join('\n')}`;
 
       showAlert('PDFs Protegidos', errorMessage);
 

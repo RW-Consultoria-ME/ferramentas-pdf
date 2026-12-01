@@ -9,94 +9,41 @@ import {
   pushRecent,
   toggleFavorite,
 } from './utils/preferences.js';
+import { toolKeywords } from './config/tool-keywords.js';
+import { matchesSearch, normalizeText } from './utils/search.js';
 import '../css/styles.css';
 
 const init = () => {
-  // Desktop (Electron): layout compacto, sem marketing, foco nas ferramentas.
+  // Desktop (Electron) e modo simples: só as ferramentas, sem marketing.
+  // As seções são escondidas por CSS (classes em <html>, ver index.html e
+  // styles.css), antes da primeira pintura, para a tela não "piscar".
   const isDesktop = /Electron/i.test(navigator.userAgent);
   if (isDesktop) {
+    document.documentElement.classList.add('is-desktop', 'hide-branding');
     document.body.classList.add('is-desktop');
   }
+  if (__SIMPLE_MODE__) {
+    document.documentElement.classList.add('hide-branding');
+  }
 
-  // Handle simple mode - mostrar somente as ferramentas
   if (__SIMPLE_MODE__ || isDesktop) {
-    const hideBrandingSections = () => {
-      // Ocultar completamente a navegação (no desktop ela fica como "Início")
-      const nav = document.querySelector('nav');
-      if (nav && !isDesktop) {
-        nav.style.display = 'none';
+    document.title = isDesktop ? 'RW PDF' : 'Ferramentas PDF';
+
+    const toolsHeader = document.getElementById('tools-header');
+    if (toolsHeader) {
+      const title = toolsHeader.querySelector('h2');
+      const subtitle = toolsHeader.querySelector('p');
+      if (title) {
+        title.textContent = isDesktop ? 'RW PDF' : 'Ferramentas PDF';
+        title.className = 'text-4xl md:text-5xl font-bold text-white mb-3';
       }
-
-      const heroSection = document.getElementById('hero-section');
-      if (heroSection) {
-        heroSection.style.display = 'none';
+      if (subtitle) {
+        subtitle.textContent = isDesktop
+          ? 'Escolha uma ferramenta. Tudo roda neste computador: nenhum arquivo é enviado para a internet.'
+          : 'Selecione uma ferramenta para começar';
+        subtitle.className = 'text-lg text-gray-400';
       }
-
-      const featuresSection = document.getElementById('features-section');
-      if (featuresSection) {
-        featuresSection.style.display = 'none';
-      }
-
-      const securitySection = document.getElementById(
-        'security-compliance-section'
-      );
-      if (securitySection) {
-        securitySection.style.display = 'none';
-      }
-
-      const faqSection = document.getElementById('faq-accordion');
-      if (faqSection) {
-        faqSection.style.display = 'none';
-      }
-
-      const testimonialsSection = document.getElementById(
-        'testimonials-section'
-      );
-      if (testimonialsSection) {
-        testimonialsSection.style.display = 'none';
-      }
-
-      const supportSection = document.getElementById('support-section');
-      if (supportSection) {
-        supportSection.style.display = 'none';
-      }
-
-      // Ocultar completamente o rodapé
-      const footer = document.querySelector('footer');
-      if (footer) {
-        footer.style.display = 'none';
-      }
-
-      const sectionDividers = document.querySelectorAll('.section-divider');
-      sectionDividers.forEach((divider) => {
-        (divider as HTMLElement).style.display = 'none';
-      });
-
-      document.title = isDesktop ? 'RW PDF' : 'Ferramentas PDF';
-
-      const toolsHeader = document.getElementById('tools-header');
-      if (toolsHeader) {
-        const title = toolsHeader.querySelector('h2');
-        const subtitle = toolsHeader.querySelector('p');
-        if (title) {
-          title.textContent = isDesktop ? 'RW PDF' : 'Ferramentas PDF';
-          title.className = 'text-4xl md:text-5xl font-bold text-white mb-3';
-        }
-        if (subtitle) {
-          subtitle.textContent = isDesktop
-            ? 'Escolha uma ferramenta. Tudo roda neste computador: nenhum arquivo é enviado para a internet.'
-            : 'Selecione uma ferramenta para começar';
-          subtitle.className = 'text-lg text-gray-400';
-        }
-      }
-
-      const app = document.getElementById('app');
-      if (app) {
-        app.style.paddingTop = '1rem';
-      }
-    };
-
-    hideBrandingSections();
+    }
   }
 
   dom.toolGrid.textContent = '';
@@ -128,6 +75,10 @@ const init = () => {
     toolCard.tabIndex = 0;
     toolCard.setAttribute('role', 'button');
     if (tool.subtitle) toolCard.title = tool.subtitle;
+    // Texto usado pela busca: nome, descrição e sinônimos, sem acentos.
+    toolCard.dataset.search = normalizeText(
+      [tool.name, tool.subtitle ?? '', toolKeywords[tool.id] ?? ''].join(' ')
+    );
 
     const favBtn = document.createElement('button');
     favBtn.type = 'button';
@@ -214,7 +165,7 @@ const init = () => {
 
   searchBar.addEventListener('input', () => {
     // @ts-expect-error TS(2339) FIXME: Property 'value' does not exist on type 'HTMLEleme... Remove this comment to see the full error message
-    const searchTerm = searchBar.value.toLowerCase().trim();
+    const searchTerm = searchBar.value.trim();
 
     // Durante a busca o acesso rápido some, para não repetir resultados.
     quickAccess.classList.toggle(
@@ -227,11 +178,10 @@ const init = () => {
       let visibleToolsInCategory = 0;
 
       toolCards.forEach((card) => {
-        const toolName = card.querySelector('h3').textContent.toLowerCase();
-        const toolSubtitle =
-          card.querySelector('p')?.textContent.toLowerCase() || '';
-        const isMatch =
-          toolName.includes(searchTerm) || toolSubtitle.includes(searchTerm);
+        const isMatch = matchesSearch(
+          (card as HTMLElement).dataset.search ?? '',
+          searchTerm
+        );
 
         card.classList.toggle('hidden', !isMatch);
         if (isMatch) {

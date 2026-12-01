@@ -5,6 +5,7 @@ import { tTitle, tMessage, tProgress, tInterface, tConsole, tComment } from './i
 import { renderIcons } from './utils/icons.js';
 import Sortable from 'sortablejs';
 import { getDesktop } from './utils/desktop.js';
+import { withErrorHint } from './utils/error-hints.js';
 import {
   describeSizeChange,
   flushResults,
@@ -103,7 +104,9 @@ export const showAlert = (title: any, message: any) => {
   }
 
   resetAlertExtras();
-  openAlert(displayTitle, tMessage(message));
+  const text = String(tMessage(message) ?? '');
+  // Erros técnicos reconhecidos ganham uma orientação do que fazer.
+  openAlert(displayTitle, isErrorTitle(displayTitle) ? withErrorHint(text) : text);
 };
 
 export const hideAlert = () => dom.alertModal.classList.add('hidden');

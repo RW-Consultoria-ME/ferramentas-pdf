@@ -89,10 +89,22 @@ function main() {
   execSync(`git push origin ${tagName}`, { stdio: 'inherit' });
 
   console.log(`🎉 Release v${newVersion} complete!`);
-  console.log(`📦 Docker image: bentopdf/bentopdf:${newVersion}`);
-  console.log(
-    `🏷️  GitHub release: https://github.com/alam00000/bentopdf/releases/tag/${tagName}`
-  );
+  const repoUrl = getRepoUrl();
+  if (repoUrl) {
+    console.log(`🏷️  Tag no GitHub: ${repoUrl}/releases/tag/${tagName}`);
+  }
+}
+
+// URL https do repositório para onde o push foi feito (remoto "origin").
+function getRepoUrl() {
+  try {
+    return execSync('git remote get-url origin', { encoding: 'utf8' })
+      .trim()
+      .replace(/^git@([^:]+):/, 'https://$1/')
+      .replace(/\.git$/, '');
+  } catch {
+    return null;
+  }
 }
 
 main();

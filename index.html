@@ -5,6 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>RW Consultoria - Kit de Ferramentas PDF</title>
     <link rel="icon" type="image/svg+xml" href="logo.svg" />
+    <script>
+      // App desktop: marca a página antes da primeira pintura, para o CSS já
+      // esconder as seções de divulgação (evita a tela "piscar" ao abrir).
+      if (/Electron/i.test(navigator.userAgent)) {
+        document.documentElement.classList.add('is-desktop', 'hide-branding');
+      }
+    </script>
   </head>
 
   <body class="antialiased">
