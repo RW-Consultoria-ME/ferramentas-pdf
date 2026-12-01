@@ -1,7 +1,7 @@
 {
   "name": "rw-consultoria",
   "private": true,
-  "version": "3.1.2",
+  "version": "3.2.0",
   "description": "RW Consultoria - Kit de ferramentas de PDF client-side, focado em privacidade.",
   "author": "RW Consultoria",
   "license": "Apache-2.0",
