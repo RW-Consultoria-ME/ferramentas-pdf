@@ -1,3 +1,4 @@
+import { noteError } from '../utils/error-hints.js';
 import { showLoader, hideLoader, showAlert } from '../ui.js';
 import {
   downloadFile,
@@ -86,6 +87,7 @@ export async function encrypt() {
 
     showAlert('Sucesso', successMessage);
   } catch (error: any) {
+    noteError(error);
     console.error('Erro durante criptografia do PDF:', error);
     hideLoader();
     showAlert(

@@ -34,9 +34,29 @@ export function errorHint(message: string): string | null {
   return HINTS.find(({ pattern }) => pattern.test(message))?.hint ?? null;
 }
 
+// Causa técnica do último erro capturado por uma ferramenta. As ferramentas
+// mostram uma mensagem genérica ("Não foi possível..."); a causa real fica
+// guardada aqui por instantes, só para escolher a dica certa.
+const CAUSE_MAX_AGE_MS = 3000;
+let lastCause: { text: string; at: number } | null = null;
+
+/** Registra a causa de um erro logo antes de o alerta ser exibido. */
+export function noteError(error: unknown) {
+  const text =
+    error instanceof Error ? `${error.name}: ${error.message}` : String(error);
+  lastCause = { text, at: Date.now() };
+}
+
+function takeRecentCause(): string {
+  const cause = lastCause;
+  lastCause = null;
+  return cause && Date.now() - cause.at <= CAUSE_MAX_AGE_MS ? cause.text : '';
+}
+
 /** Mensagem original acrescida da dica, quando houver. */
 export function withErrorHint(message: string): string {
-  const hint = errorHint(message);
+  const cause = takeRecentCause();
+  const hint = errorHint(message) ?? errorHint(cause);
   if (!hint || message.includes(hint)) return message;
   return `${message}\n\nO que fazer: ${hint}`;
 }

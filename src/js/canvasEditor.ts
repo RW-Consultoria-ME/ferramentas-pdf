@@ -1,3 +1,4 @@
+import { noteError } from './utils/error-hints.js';
 import { showLoader, hideLoader, showAlert } from './ui.js';
 import { state } from './state.js';
 import { loadToolLogic } from './logic/index.js';
@@ -65,6 +66,7 @@ async function renderPage(num: any) {
     );
     redrawShapes();
   } catch (error) {
+    noteError(error);
     console.error('Erro ao renderizar página:', error);
     showAlert('Erro ao Renderizar Página', 'Não foi possível exibir a página.');
   } finally {

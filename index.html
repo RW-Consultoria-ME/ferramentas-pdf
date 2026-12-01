@@ -3,7 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>RW Consultoria - Kit de Ferramentas PDF</title>
+    <title>Ferramentas PDF</title>
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#161617" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href="logo.svg" />
     <script>
       // App desktop: marca a página antes da primeira pintura, para o CSS já
@@ -15,147 +18,65 @@
   </head>
 
   <body class="antialiased">
-    <nav class="bg-gray-800 border-b border-gray-700 sticky top-0 z-30">
+    <nav class="sticky top-0 z-30">
       <div class="container mx-auto px-4">
-        <div class="flex justify-between items-center h-16">
-          <div
-            class="flex-shrink-0 flex items-center cursor-pointer"
-            id="home-logo"
-          >
-            <img
-              src="logo.svg"
-              alt="RW Consultoria Logo"
-              class="h-8 w-8"
-            />
-            <span class="text-white font-bold text-xl ml-2">
-              <a href="index.html">RW Consultoria</a>
-            </span>
-          </div>
-
-
+        <div class="flex items-center h-12">
+          <a href="index.html" class="brand" id="home-logo">
+            <img src="logo.svg" alt="" />
+            <span>Ferramentas PDF</span>
+          </a>
         </div>
       </div>
-
     </nav>
     <div id="app" class="min-h-screen container mx-auto p-4 md:p-8">
-      <section id="hero-section" class="text-center py-20">
-        <h1 class="text-4xl md:text-7xl font-bold text-white mb-4">
-          O <span class="marker-slanted"> Kit PDF </span> para sua
-          empresa<span
-            class="text-4xl md:text-6xl text-transparent bg-clip-text"
-            style="background: linear-gradient(to right, var(--color-primary), var(--color-secondary)); -webkit-background-clip: text;"
-            >.</span
-          >
-        </h1>
-        <p class="text-lg mb-8" style="color: var(--color-text-muted);">Rápido, Seguro e Totalmente Gratuito para sua equipe.</p>
-        <div
-          class="flex flex-wrap justify-center items-center gap-2 sm:gap-4 mb-8"
-        >
-          <span
-            class="inline-flex items-center gap-2 px-4 py-2 rounded-lg hero-badge text-sm font-medium backdrop-blur-sm"
-          >
-            <i data-lucide="check-circle" class="w-4 h-4"></i>
-            Sem cadastro
-          </span>
-          <span
-            class="inline-flex items-center gap-2 px-4 py-2 rounded-lg hero-badge text-sm font-medium backdrop-blur-sm"
-          >
-            <i data-lucide="check-circle" class="w-4 h-4"></i>
-            Uso ilimitado
-          </span>
-          <span
-            class="inline-flex items-center gap-2 px-4 py-2 rounded-lg hero-badge text-sm font-medium backdrop-blur-sm"
-          >
-            <i data-lucide="check-circle" class="w-4 h-4"></i>
-            Funciona offline
-          </span>
-        </div>
-
-        <div class="flex flex-col items-center gap-4">
-          <a
-            href="#tools-header"
-            class="btn-gradient inline-block rounded-full"
-            >Começar Agora — Gratuito</a
-          >
-        </div>
+      <section id="hero-section" class="text-center py-16 md:py-24">
+        <h1 class="page-title">Ferramentas PDF</h1>
+        <p class="page-lead">
+          Mesclar, dividir, comprimir, converter e assinar. Os arquivos são
+          processados no seu computador e não saem dele.
+        </p>
+        <ul class="hero-facts">
+          <li><i data-lucide="check"></i>Sem cadastro</li>
+          <li><i data-lucide="check"></i>Uso ilimitado</li>
+          <li><i data-lucide="check"></i>Funciona offline</li>
+        </ul>
+        <a href="#tools-header" class="cta-button">Ver ferramentas</a>
       </section>
 
       <div class="section-divider"></div>
 
-      <section id="features-section" class="py-20">
-        <h2 class="text-3xl md:text-4xl font-bold text-center text-white mb-12">
-          Por que <span class="marker-slanted">Kit PDF?</span>
-        </h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <div class="bg-gray-800 p-6 rounded-lg">
-            <div class="flex items-center gap-4 mb-3">
-              <i
-                data-lucide="user-plus"
-                class="w-10 h-10 text-indigo-400 flex-shrink-0"
-              ></i>
-              <h3 class="text-xl font-bold text-white">Sem cadastro</h3>
-            </div>
-            <p class="text-gray-400 pl-14">
-              Comece na hora, sem contas ou e-mails.
-            </p>
+      <section id="features-section" class="py-16">
+        <h2 class="section-title text-center mb-10">Como funciona</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="feature-card">
+            <i data-lucide="shield"></i>
+            <h3>Sem upload</h3>
+            <p>Tudo roda no navegador. Nenhum arquivo é enviado a um servidor.</p>
           </div>
-          <div class="bg-gray-800 p-6 rounded-lg">
-            <div class="flex items-center gap-4 mb-3">
-              <i
-                data-lucide="shield"
-                class="w-10 h-10 text-indigo-400 flex-shrink-0"
-              ></i>
-              <h3 class="text-xl font-bold text-white">Sem upload</h3>
-            </div>
-            <p class="text-gray-400 pl-14">
-              100% client-side: seus arquivos nunca saem do seu dispositivo.
-            </p>
+          <div class="feature-card">
+            <i data-lucide="user-plus"></i>
+            <h3>Sem cadastro</h3>
+            <p>Abra e use. Não há conta, e-mail nem senha.</p>
           </div>
-          <div class="bg-gray-800 p-6 rounded-lg">
-            <div class="flex items-center gap-4 mb-3">
-              <i
-                data-lucide="badge-dollar-sign"
-                class="w-10 h-10 text-indigo-400 flex-shrink-0"
-              ></i>
-              <h3 class="text-xl font-bold text-white">Gratuito para sempre</h3>
-            </div>
-            <p class="text-gray-400 pl-14">
-              Todas as ferramentas, sem testes, sem paywalls.
-            </p>
+          <div class="feature-card">
+            <i data-lucide="badge-dollar-sign"></i>
+            <h3>Gratuito</h3>
+            <p>Todas as ferramentas estão liberadas, sem período de teste.</p>
           </div>
-          <div class="bg-gray-800 p-6 rounded-lg">
-            <div class="flex items-center gap-4 mb-3">
-              <i
-                data-lucide="infinity"
-                class="w-10 h-10 text-indigo-400 flex-shrink-0"
-              ></i>
-              <h3 class="text-xl font-bold text-white">Sem limites</h3>
-            </div>
-            <p class="text-gray-400 pl-14">
-              Use o quanto quiser, sem limites escondidos.
-            </p>
+          <div class="feature-card">
+            <i data-lucide="infinity"></i>
+            <h3>Sem limites</h3>
+            <p>Não há limite de arquivos, de páginas nem de uso por dia.</p>
           </div>
-          <div class="bg-gray-800 p-6 rounded-lg">
-            <div class="flex items-center gap-4 mb-3">
-              <i
-                data-lucide="layers"
-                class="w-10 h-10 text-indigo-400 flex-shrink-0"
-              ></i>
-              <h3 class="text-xl font-bold text-white">Processamento em lote</h3>
-            </div>
-            <p class="text-gray-400 pl-14">Processe PDFs ilimitados de uma vez.</p>
+          <div class="feature-card">
+            <i data-lucide="layers"></i>
+            <h3>Vários arquivos de uma vez</h3>
+            <p>Envie uma pasta inteira de PDFs e processe todos juntos.</p>
           </div>
-          <div class="bg-gray-800 p-6 rounded-lg">
-            <div class="flex items-center gap-4 mb-3">
-              <i
-                data-lucide="zap"
-                class="w-10 h-10 text-indigo-400 flex-shrink-0"
-              ></i>
-              <h3 class="text-xl font-bold text-white">Super rápido</h3>
-            </div>
-            <p class="text-gray-400 pl-14">
-              Processe PDFs instantaneamente, sem esperas ou atrasos.
-            </p>
+          <div class="feature-card">
+            <i data-lucide="zap"></i>
+            <h3>Sem fila</h3>
+            <p>O processamento começa na hora, na sua própria máquina.</p>
           </div>
         </div>
       </section>
@@ -163,9 +84,7 @@
       <div class="section-divider"></div>
 
       <div id="tools-header" class="text-center mb-12">
-        <h2 class="text-3xl md:text-4xl font-bold text-white mb-3">
-          Comece com as <span class="marker-slanted ml-2"> Ferramentas</span>
-        </h2>
+        <h2 class="section-title mb-2">Ferramentas</h2>
         <p class="text-gray-400">Clique em uma ferramenta para abrir o seletor de arquivos</p>
 
         <ol id="how-it-works" class="how-it-works" aria-label="Como usar">
@@ -202,13 +121,13 @@
             <input
               type="text"
               id="search-bar"
-              class="w-full pl-10 pr-4 py-3 bg-gray-700 text-white border border-gray-600 rounded-lg focus:ring-indigo-500 focus:border-indigo-500"
+              class="w-full pl-10 pr-16 py-2.5"
               placeholder="Busque uma ferramenta (ex.: 'dividir', 'organizar'...)"
             />
             <span
               class="absolute inset-y-0 right-0 flex items-center rounded-lg pr-2"
             >
-              <kbd id="shortcut" class="bg-gray-800 px-1 rounded-lg"></kbd>
+              <kbd id="shortcut"></kbd>
             </span>
           </div>
         </div>
@@ -225,14 +144,14 @@
 
       <div
         id="tool-interface"
-        class="hidden w-full max-w-4xl mx-auto bg-gray-800 rounded-xl shadow-2xl p-6 md:p-8 border border-gray-700"
+        class="hidden w-full max-w-4xl mx-auto p-6 md:p-8"
       >
         <button
           id="back-to-grid"
-          class="flex items-center gap-2 text-indigo-400 hover:text-indigo-300 mb-6 font-semibold"
+          class="flex items-center gap-1.5 text-indigo-400 mb-6 font-medium"
         >
-          <i data-lucide="arrow-left" class="cursor-pointer"></i>
-          <span class="cursor-pointer"> Voltar às Ferramentas </span>
+          <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          <span>Ferramentas</span>
           <kbd class="ml-2 text-xs bg-gray-900 text-gray-400 px-1.5 py-0.5 rounded hidden sm:inline">Esc</kbd>
         </button>
         <div id="tool-content"></div>
@@ -315,23 +234,9 @@
 
     </div>
 
-    <footer class="mt-16 border-t-2 border-gray-700 py-8">
-      <div class="container mx-auto px-4">
-        <div class="flex gap-8 text-center md:text-left">
-          <div class="mb-8 md:mb-0 w-full">
-            <div class="flex items-center justify-center md:justify-start mb-4">
-              <img
-                src="/logo.svg"
-                alt="RW artec0der Logo"
-                class="h-10 w-10 mr-3"
-              />
-              <span class="text-xl font-bold text-white">RW Consultoria</span>
-            </div>
-            <p class="text-gray-400 text-sm">
-              &copy; 2025 RW Consultoria. Todos os direitos reservados.
-            </p>
-          </div>
-        </div>
+    <footer class="mt-16 py-6">
+      <div class="container mx-auto px-4 text-center md:text-left">
+        <p>&copy; 2025 RW Consultoria. Todos os direitos reservados.</p>
       </div>
     </footer>
 

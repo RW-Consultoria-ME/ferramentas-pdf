@@ -1,3 +1,4 @@
+import { noteError } from '../utils/error-hints.js';
 import { showLoader, hideLoader, showAlert } from '../ui.js';
 import { readFileAsArrayBuffer } from '../utils/helpers.js';
 import { renderIcons } from '../utils/icons.js';
@@ -131,6 +132,7 @@ async function setupFileInput(inputId: any, docKey: any, displayId: any) {
         await renderBothPages();
       }
     } catch (e) {
+      noteError(e);
       showAlert(
         'Erro',
         'Não foi possível carregar o PDF. Ele pode estar corrompido ou protegido por senha.'

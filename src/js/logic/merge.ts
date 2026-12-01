@@ -1,3 +1,4 @@
+import { noteError } from '../utils/error-hints.js';
 import { showLoader, hideLoader, showAlert } from '../ui.ts';
 import { downloadFile, readFileAsArrayBuffer } from '../utils/helpers.ts';
 import { state } from '../state.ts';
@@ -202,6 +203,7 @@ async function renderPageMergeThumbnails() {
 
     initializePageThumbnailsSortable();
   } catch (error) {
+    noteError(error);
     console.error(tMessage('Erro ao Renderizar Miniaturas das Páginas:'), error);
     showAlert(tMessage('Erro'), tMessage('Falha ao renderizar miniaturas das páginas'));
   } finally {
@@ -269,6 +271,7 @@ export async function merge() {
     );
     showAlert(tMessage('Sucesso'), tMessage('PDFs mesclados com sucesso!'));
   } catch (e) {
+    noteError(e);
     console.error(tMessage('Erro ao Mesclar PDFs:'), e);
     showAlert(
       tMessage('Erro'),
@@ -300,6 +303,7 @@ export async function setupMergeTool() {
       }
     }
   } catch (error) {
+    noteError(error);
     console.error(tMessage('Erro ao Carregar PDFs:'), error);
     showAlert(tMessage('Erro'), tMessage('Falha ao carregar um ou mais arquivos PDF'));
     return;

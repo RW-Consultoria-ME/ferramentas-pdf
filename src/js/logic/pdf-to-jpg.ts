@@ -1,3 +1,4 @@
+import { noteError } from '../utils/error-hints.js';
 import { showLoader, hideLoader, showAlert } from '../ui.js';
 import { downloadFile, readFileAsArrayBuffer } from '../utils/helpers.js';
 import { state } from '../state.js';
@@ -31,6 +32,7 @@ export async function pdfToJpg() {
     const zipBlob = await zip.generateAsync({ type: 'blob' });
     downloadFile(zipBlob, 'imagens_jpg_convertidas.zip');
   } catch (e) {
+    noteError(e);
     console.error(e);
     showAlert(
       'Erro',

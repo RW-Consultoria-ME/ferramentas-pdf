@@ -1,3 +1,4 @@
+import { noteError } from '../utils/error-hints.js';
 import { showLoader, hideLoader, showAlert } from '../ui.js';
 import {
   downloadFile,
@@ -35,6 +36,7 @@ async function performSmartCompression(arrayBuffer: any, settings: any) {
       pdfDoc.setCreator('');
       pdfDoc.setProducer('');
     } catch (e) {
+      noteError(e);
       console.warn('Não foi possível remover metadados:', e);
       showAlert('Erro', 'Não foi possível remover metadados. Por favor, tente novamente.');
     }
@@ -335,6 +337,7 @@ export async function compress() {
       'arquivo_comprimido.pdf'
     );
   } catch (e) {
+    noteError(e);
     showAlert(
       'Erro',
       `Ocorreu um erro durante a compressão. Erro: ${e.message}`

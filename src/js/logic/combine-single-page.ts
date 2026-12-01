@@ -1,3 +1,4 @@
+import { noteError } from '../utils/error-hints.js';
 import { showLoader, hideLoader, showAlert } from '../ui.js';
 import { downloadFile, hexToRgb } from '../utils/helpers.js';
 import { state } from '../state.js';
@@ -70,6 +71,7 @@ export async function combineToSinglePage() {
       'combined-page.pdf'
     );
   } catch (e) {
+    noteError(e);
     console.error('Erro ao combinar páginas:', e);
     showAlert('Erro', 'Ocorreu um erro ao combinar as páginas. Por favor, tente novamente.'); 
   } finally {

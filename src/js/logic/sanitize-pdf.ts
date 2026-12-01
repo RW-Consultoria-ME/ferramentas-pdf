@@ -1,3 +1,4 @@
+import { noteError } from '../utils/error-hints.js';
 import { showLoader, hideLoader, showAlert } from '../ui.js';
 import { downloadFile } from '../utils/helpers.js';
 import { state } from '../state.js';
@@ -584,6 +585,7 @@ export async function sanitizePdf() {
     );
     showAlert('Sucesso', 'PDF foi sanitizado e baixado.');
   } catch (e) {
+    noteError(e);
     console.error('Erro ao sanitizar PDF:', e);
     showAlert('Erro', `Erro ao sanitizar PDF: ${e.message}`);
   } finally {

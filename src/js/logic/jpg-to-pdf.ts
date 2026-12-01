@@ -1,3 +1,4 @@
+import { noteError } from '../utils/error-hints.js';
 import { showLoader, hideLoader, showAlert } from '../ui.js';
 import { downloadFile, readFileAsArrayBuffer } from '../utils/helpers.js';
 import { state } from '../state.js';
@@ -67,6 +68,7 @@ export async function jpgToPdf() {
       try {
         jpgImage = await pdfDoc.embedJpg(originalBytes as Uint8Array);
       } catch (e) {
+        noteError(e);
         // @ts-expect-error TS(2554) FIXME: Expected 2 arguments, but got 1.
         showAlert(
           tMessage(`A inserção direta do JPG para ${file.name} falhou, tentando sanitizar...`)
@@ -100,6 +102,7 @@ export async function jpgToPdf() {
       'from_jpgs.pdf'
     );
   } catch (e) {
+    noteError(e);
     console.error(tMessage('Erro na Conversão'), e);
     showAlert(tMessage('Erro na Conversão'), tMessage(e.message));
   } finally {

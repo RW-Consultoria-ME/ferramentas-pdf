@@ -1,3 +1,4 @@
+import { noteError } from '../utils/error-hints.js';
 import { showLoader, hideLoader, showAlert } from '../ui.js';
 import { downloadFile, readFileAsArrayBuffer } from '../utils/helpers.js';
 import { state } from '../state.js';
@@ -68,6 +69,7 @@ export async function setupAlternateMergeTool() {
       animation: 150,
     });
   } catch (error) {
+    noteError(error);
     showAlert(
       'Erro',
       'Falha ao carregar um ou mais arquivos PDF. Eles podem estar corrompidos ou protegidos por senha.'
@@ -117,6 +119,7 @@ export async function alternateMerge() {
     );
     showAlert('Sucesso', 'PDFs foram misturados com sucesso!');
   } catch (e) {
+    noteError(e);
     console.error('Alternate Merge error:', e);
     showAlert('Erro', 'Ocorreu um erro ao misturar os PDFs.');
   } finally {

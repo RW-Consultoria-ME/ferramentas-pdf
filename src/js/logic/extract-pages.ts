@@ -1,3 +1,4 @@
+import { noteError } from '../utils/error-hints.js';
 import { showLoader, hideLoader, showAlert } from '../ui.js';
 import { downloadFile } from '../utils/helpers.js';
 import { state } from '../state.js';
@@ -62,6 +63,7 @@ export async function extractPages() {
     const zipBlob = await zip.generateAsync({ type: 'blob' });
     downloadFile(zipBlob, 'extracted-pages.zip');
   } catch (e) {
+    noteError(e);
     console.error(e);
     showAlert('Erro', 'Não foi possível extrair as páginas.');
   } finally {

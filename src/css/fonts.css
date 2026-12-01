@@ -1,45 +1,11 @@
 /*
- * Fontes do app: apenas o subconjunto "latin" (cobre pt-BR) em .woff2.
+ * Fontes de assinatura: apenas o subconjunto "latin" (cobre pt-BR) em .woff2.
  *
  * Os arquivos CSS prontos do @fontsource trazem todos os subconjuntos
  * (cirílico, devanágari, vietnamita...) e uma cópia .woff de cada um, o que
  * inflava o pacote sem necessidade. O navegador só baixa cada arquivo quando
  * a fonte é realmente usada na tela.
  */
-
-/* Interface */
-@font-face {
-  font-family: 'DM Sans';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 400;
-  src: url('@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff2')
-    format('woff2');
-}
-@font-face {
-  font-family: 'DM Sans';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 500;
-  src: url('@fontsource/dm-sans/files/dm-sans-latin-500-normal.woff2')
-    format('woff2');
-}
-@font-face {
-  font-family: 'DM Sans';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 600;
-  src: url('@fontsource/dm-sans/files/dm-sans-latin-600-normal.woff2')
-    format('woff2');
-}
-@font-face {
-  font-family: 'DM Sans';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 700;
-  src: url('@fontsource/dm-sans/files/dm-sans-latin-700-normal.woff2')
-    format('woff2');
-}
 
 /* Assinatura (ferramenta "Assinar PDF") */
 @font-face {

@@ -5,6 +5,7 @@ const {
   shell,
   ipcMain,
   dialog,
+  nativeTheme,
 } = require('electron');
 const path = require('path');
 const fsp = require('fs/promises');
@@ -21,7 +22,7 @@ function createWindow() {
     minWidth: 900,
     minHeight: 600,
     title: 'RW PDF',
-    backgroundColor: '#2D3748',
+    backgroundColor: nativeTheme.shouldUseDarkColors ? '#161617' : '#f5f5f7',
     show: false,
     autoHideMenuBar: true,
     icon: path.join(__dirname, '..', 'build', 'icon.png'),

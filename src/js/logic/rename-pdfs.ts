@@ -1,3 +1,4 @@
+import { noteError } from '../utils/error-hints.js';
 import { showLoader, hideLoader, showAlert, showResult } from '../ui.js';
 import { getDesktop, type DesktopBridge } from '../utils/desktop.js';
 import { downloadFile, readFileAsArrayBuffer } from '../utils/helpers.js';
@@ -378,6 +379,7 @@ async function loadNamesFile(file: File) {
       showAlert('Lista vazia', 'O arquivo de nomes não contém nenhuma linha.');
     }
   } catch (e: any) {
+    noteError(e);
     console.error(e);
     namesSource = null;
     showAlert('Erro', `Não foi possível ler a lista de nomes: ${e.message}`);
@@ -527,6 +529,7 @@ export async function renamePdfs() {
     }
     showAlert('Sucesso', `${files.length} arquivo(s) renomeado(s) com sucesso.`);
   } catch (e: any) {
+    noteError(e);
     console.error(e);
     showAlert('Erro', `Falha ao renomear arquivos: ${e.message}`);
   } finally {

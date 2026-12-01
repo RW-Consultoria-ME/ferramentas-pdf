@@ -1,3 +1,4 @@
+import { noteError } from '../utils/error-hints.js';
 import { showLoader, hideLoader, showAlert } from '../ui.js';
 import {
   downloadFile,
@@ -185,6 +186,7 @@ export async function addWatermark() {
       if (element) element.click();
     }
   } catch (e) {
+    noteError(e);
     console.error(e);
     showAlert(
       'Erro',

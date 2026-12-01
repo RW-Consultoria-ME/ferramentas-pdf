@@ -1,3 +1,4 @@
+import { noteError } from '../utils/error-hints.js';
 import { showLoader, hideLoader, showAlert } from '../ui.js';
 import { downloadFile } from '../utils/helpers.js';
 import { state } from '../state.js';
@@ -36,6 +37,7 @@ export async function redact(redactions: any, canvasScale: any) {
       'redacted.pdf'
     );
   } catch (e) {
+    noteError(e);
     console.error(e);
     showAlert('Erro', 'Falha ao aplicar redações.');
   } finally {

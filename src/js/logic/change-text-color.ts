@@ -1,3 +1,4 @@
+import { noteError } from '../utils/error-hints.js';
 import { showLoader, hideLoader, showAlert } from '../ui.js';
 import {
   downloadFile,
@@ -60,6 +61,7 @@ async function updateTextColorPreview() {
     }
     context.putImageData(imageData, 0, 0);
   } catch (error) {
+    noteError(error);
     console.error('Erro ao atualizar pré-visualização:', error);
     showAlert(
       'Erro',
@@ -174,6 +176,7 @@ export async function changeTextColor() {
       'text-color-changed.pdf'
     );
   } catch (e) {
+    noteError(e);
     console.error('Erro ao alterar cor do texto:', e);
     showAlert('Erro', 'Não foi possível alterar a cor do texto. Por favor, tente novamente.');  
   } finally {

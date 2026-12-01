@@ -63,3 +63,17 @@ describe('error hints', () => {
     expect(withErrorHint(once)).toBe(once);
   });
 });
+
+describe('error cause', () => {
+  it('uses the recorded cause to explain a generic message, once', async () => {
+    const { noteError } = await import('@/js/utils/error-hints');
+    noteError(new Error('Input document to `PDFDocument.load` is encrypted'));
+    expect(withErrorHint('Não foi possível excluir as páginas.')).toMatch(
+      /O que fazer: O PDF está protegido por senha/
+    );
+    // A causa é consumida: o próximo alerta genérico não herda a dica.
+    expect(withErrorHint('Não foi possível excluir as páginas.')).toBe(
+      'Não foi possível excluir as páginas.'
+    );
+  });
+});

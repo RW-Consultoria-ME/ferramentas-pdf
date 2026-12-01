@@ -1,3 +1,4 @@
+import { noteError } from '../utils/error-hints.js';
 // NOTE: This is a work in progress and does not work correctly as of yet
 import { showLoader, hideLoader, showAlert } from '../ui.js';
 import { readFileAsArrayBuffer } from '../utils/helpers.js';
@@ -130,6 +131,7 @@ export async function wordToPdf() {
     downloadBtn.addEventListener('click', downloadHandler);
     closeBtn.addEventListener('click', closeHandler);
   } catch (e) {
+    noteError(e);
     console.error(e);
     hideLoader();
     showAlert(

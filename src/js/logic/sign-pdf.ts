@@ -1,3 +1,4 @@
+import { noteError } from '../utils/error-hints.js';
 import { showLoader, hideLoader, showAlert } from '../ui.js';
 import { downloadFile } from '../utils/helpers.js';
 import { state } from '../state.js';
@@ -65,7 +66,7 @@ function drawSignatures() {
         signState.hoveredSigId === sig.id ||
         signState.draggedSigId === sig.id
       ) {
-        signState.context.strokeStyle = '#4f46e5';
+        signState.context.strokeStyle = '#0071e3';
         signState.context.setLineDash([6, 3]);
         signState.context.strokeRect(sig.x, sig.y, sig.width, sig.height);
         signState.context.setLineDash([]);
@@ -79,7 +80,7 @@ function drawResizeHandles(sig: any) {
   const handleSize = 8;
   const halfHandle = handleSize / 2;
   const handles = getResizeHandles(sig);
-  signState.context.fillStyle = '#4f46e5';
+  signState.context.fillStyle = '#0071e3';
   Object.values(handles).forEach((handle) => {
     signState.context.fillRect(
       handle.x - halfHandle,
@@ -540,6 +541,7 @@ export async function applyAndSaveSignatures() {
       'documento-com-assinaturas.pdf'
     );
   } catch (e) {
+    noteError(e);
     console.error(e);
     showAlert('Erro', 'Não foi possível aplicar as assinaturas.');
   } finally {

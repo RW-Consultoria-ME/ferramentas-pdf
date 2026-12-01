@@ -42,7 +42,7 @@ npm run release:major  # Major: 1.0.0 → 2.0.0 (mudanças que quebram compatibi
 - ✅ Novo commit de release é criado
 - ✅ Tag Git é criada (ex.: `v1.0.1`)
 - ✅ Tudo é enviado para o GitHub
-- ✅ Imagem Docker é construída e publicada
+- ℹ️ Nenhuma imagem Docker é publicada automaticamente; para gerar uma, use `docker build -t rwpdf .`
 
 ---
 
@@ -116,7 +116,7 @@ npm run release
 **Resultado:**
 
 - ✅ Correção de bug é liberada imediatamente
-- ✅ Imagem Docker com a correção está disponível
+- ℹ️ A versão web e o instalador desktop precisam ser publicados à parte (o release só cria a tag)
 - ✅ Usuários podem baixar a versão corrigida
 
 ---

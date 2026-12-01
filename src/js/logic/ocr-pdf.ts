@@ -1,3 +1,4 @@
+import { noteError } from '../utils/error-hints.js';
 import { tesseractLanguages } from '../config/tesseract-languages.js';
 import { showAlert } from '../ui.js';
 import { downloadFile, readFileAsArrayBuffer } from '../utils/helpers.js';
@@ -263,6 +264,7 @@ async function runOCR() {
         downloadFile(blob, 'ocr-text.txt');
       });
   } catch (e) {
+    noteError(e);
     console.error(e);
     showAlert(
       'Erro de OCR',

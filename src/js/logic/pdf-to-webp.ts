@@ -1,3 +1,4 @@
+import { noteError } from '../utils/error-hints.js';
 import { showLoader, hideLoader, showAlert } from '../ui.js';
 import { downloadFile, readFileAsArrayBuffer } from '../utils/helpers.js';
 import { state } from '../state.js';
@@ -27,6 +28,7 @@ export async function pdfToWebp() {
     const zipBlob = await zip.generateAsync({ type: 'blob' });
     downloadFile(zipBlob, 'converted_webp.zip');
   } catch (e) {
+    noteError(e);
     console.error(e);
     showAlert('Erro', 'Falha ao converter PDF para WebP.');
   } finally {

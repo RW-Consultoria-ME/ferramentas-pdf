@@ -1,3 +1,4 @@
+import { noteError } from '../utils/error-hints.js';
 import createModule from '@neslinesli93/qpdf-wasm';
 import { showLoader, hideLoader, showAlert } from '../ui';
 import { readFileAsArrayBuffer, downloadFile } from '../utils/helpers';
@@ -17,6 +18,7 @@ async function initializeQpdf() {
       locateFile: () => '/qpdf.wasm',
     });
   } catch (error) {
+    noteError(error);
     console.error(tMessage('Falha ao inicializar qpdf-wasm:'), error);
     showAlert(
       tMessage('Erro na Inicialização'),
@@ -113,6 +115,7 @@ export async function linearizePdf() {
     }
     showAlert(tMessage('Processamento Concluído'), alertMessage);
   } catch (error: any) {
+    noteError(error);
     console.error(tMessage('Erro no Processamento'), error);
     showAlert(
       tMessage('Processamento Falhou'),

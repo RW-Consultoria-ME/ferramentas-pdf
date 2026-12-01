@@ -1,3 +1,4 @@
+import { noteError } from '../utils/error-hints.js';
 import { showLoader, hideLoader, showAlert } from '../ui.js';
 import {
   downloadFile,
@@ -133,6 +134,7 @@ export async function changePermissions() {
 
     showAlert('Sucesso', successMessage);
   } catch (error: any) {
+    noteError(error);
     console.error('Erro durante a alteração de permissões do PDF:', error);
     hideLoader();
 

@@ -1,3 +1,4 @@
+import { noteError } from '../utils/error-hints.js';
 import { showLoader, hideLoader, showAlert } from '../ui';
 import { readFileAsArrayBuffer, downloadFile } from '../utils/helpers';
 import { state } from '../state';
@@ -42,6 +43,7 @@ export async function addAttachments() {
       `${attachments.length} arquivo(s) anexado(s) com sucesso.`
     );
   } catch (error: any) {
+    noteError(error);
     console.error('Erro ao anexar arquivos:', error);
     showAlert('Erro', `Falha ao anexar arquivos: ${error.message}`);
   } finally {

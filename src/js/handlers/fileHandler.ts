@@ -1,3 +1,4 @@
+import { noteError } from '../utils/error-hints.js';
 import { state } from '../state.js';
 import {
   showLoader,
@@ -349,6 +350,7 @@ async function handleSinglePdfUpload(toolId, file) {
 
         resultsDiv.classList.remove('hidden');
       } catch (e) {
+        noteError(e);
         console.error('Falha ao visualizar metadados ou campos:', e);
         showAlert(
           'Erro',
@@ -434,6 +436,7 @@ async function handleSinglePdfUpload(toolId, file) {
       logic.setup();
     }
   } catch (e) {
+    noteError(e);
     hideLoader();
     showAlert(
       'Erro',

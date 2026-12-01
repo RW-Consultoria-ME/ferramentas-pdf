@@ -1,3 +1,4 @@
+import { noteError } from '../utils/error-hints.js';
 import { showLoader, hideLoader, showAlert } from '../ui.js';
 import { downloadFile, hexToRgb } from '../utils/helpers.js';
 
@@ -87,6 +88,7 @@ export async function txtToPdf() {
       'documento-texto.pdf'
     );
   } catch (e) {
+    noteError(e);
     console.error(e);
     showAlert('Erro', 'Falha ao criar PDF a partir do texto.');
   } finally {

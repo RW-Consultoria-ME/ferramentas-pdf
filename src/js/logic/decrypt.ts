@@ -1,3 +1,4 @@
+import { noteError } from '../utils/error-hints.js';
 import { showLoader, hideLoader, showAlert } from '../ui.js';
 import {
   downloadFile,
@@ -65,6 +66,7 @@ export async function decrypt() {
       'PDF descriptografado com sucesso! O download foi iniciado.'
     );
   } catch (error: any) {
+    noteError(error);
     console.error('Erro durante descriptografia do PDF:', error);
     hideLoader();
 

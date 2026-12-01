@@ -1,3 +1,4 @@
+import { noteError } from '../utils/error-hints.js';
 import { showLoader, hideLoader, showAlert } from '../ui.js';
 import { downloadFile, readFileAsArrayBuffer } from '../utils/helpers.js';
 import { state } from '../state.js';
@@ -87,6 +88,7 @@ async function displayPageAsImage(num: any) {
       showAlert('Pronto', 'Por favor, selecione uma área para recortar.');
     };
   } catch (error) {
+    noteError(error);
     console.error('Erro ao renderizar página:', error);
     showAlert('Erro', 'Falha ao renderizar página.');
     hideLoader();
@@ -335,6 +337,7 @@ export async function setupCropperTool() {
           );
           showAlert('Sucesso', 'Recorte concluído! O download foi iniciado.');
         } catch (e) {
+          noteError(e);
           console.error(e);
           showAlert('Erro', 'Ocorreu um erro durante o recorte.');
         } finally {
@@ -342,6 +345,7 @@ export async function setupCropperTool() {
         }
       });
   } catch (error) {
+    noteError(error);
     console.error('Erro ao configurar ferramenta de recorte:', error);
     showAlert('Erro', 'Falha ao carregar PDF para recorte.');
   }

@@ -27,22 +27,32 @@ const init = () => {
   }
 
   if (__SIMPLE_MODE__ || isDesktop) {
-    document.title = isDesktop ? 'RW PDF' : 'Ferramentas PDF';
+    document.title = 'Ferramentas PDF';
 
     const toolsHeader = document.getElementById('tools-header');
     if (toolsHeader) {
       const title = toolsHeader.querySelector('h2');
       const subtitle = toolsHeader.querySelector('p');
       if (title) {
-        title.textContent = isDesktop ? 'RW PDF' : 'Ferramentas PDF';
-        title.className = 'text-4xl md:text-5xl font-bold text-white mb-3';
+        title.textContent = 'Ferramentas PDF';
+        title.className = 'page-title mb-2';
       }
       if (subtitle) {
         subtitle.textContent = isDesktop
           ? 'Escolha uma ferramenta. Tudo roda neste computador: nenhum arquivo é enviado para a internet.'
           : 'Selecione uma ferramenta para começar';
-        subtitle.className = 'text-lg text-gray-400';
+        subtitle.className = 'page-lead';
       }
+    }
+
+    // No desktop o arquivo não é "baixado": o usuário escolhe onde salvar.
+    const lastStep = document.querySelector(
+      '#how-it-works li:last-child div'
+    );
+    if (isDesktop && lastStep) {
+      lastStep.querySelector('strong').textContent = 'Processe e salve';
+      lastStep.querySelector('span').textContent =
+        'Clique no botão final e escolha onde salvar o resultado.';
     }
   }
 
@@ -70,7 +80,7 @@ const init = () => {
   const createToolCard = (tool: Tool) => {
     const toolCard = document.createElement('div');
     toolCard.className =
-      'tool-card relative bg-gray-800 rounded-xl p-4 cursor-pointer flex flex-col items-center justify-center text-center';
+      'tool-card relative p-4 cursor-pointer flex flex-col items-center justify-center text-center';
     toolCard.dataset.toolId = tool.id;
     toolCard.tabIndex = 0;
     toolCard.setAttribute('role', 'button');
@@ -87,11 +97,11 @@ const init = () => {
     updateFavoriteButton(favBtn, isFavorite(tool.id));
 
     const icon = document.createElement('i');
-    icon.className = 'w-10 h-10 mb-3 text-indigo-400';
+    icon.className = 'tool-card__icon';
     icon.setAttribute('data-lucide', tool.icon);
 
     const toolName = document.createElement('h3');
-    toolName.className = 'font-semibold text-white';
+    toolName.className = '';
     toolName.textContent = tool.name;
 
     toolCard.append(favBtn, icon, toolName);
@@ -111,7 +121,7 @@ const init = () => {
     group.className = `category-group col-span-full ${extraClass}`.trim();
 
     const title = document.createElement('h2');
-    title.className = 'text-xl font-bold text-indigo-400 mb-4 mt-8 first:mt-0';
+    title.className = 'category-title';
     title.textContent = name;
 
     const toolsContainer = document.createElement('div');

@@ -1,3 +1,4 @@
+import { noteError } from '../utils/error-hints.js';
 import { showLoader, hideLoader, showAlert } from '../ui.js';
 import { downloadFile } from '../utils/helpers.js';
 import { state } from '../state.js';
@@ -343,6 +344,7 @@ export async function setupFormFiller() {
     const formFillerOptions = document.getElementById('form-filler-options');
     if (formFillerOptions) formFillerOptions.classList.remove('hidden');
   } catch (e) {
+    noteError(e);
     console.error('Erro crítico ao configurar o preenchimento do formulário:', e);
     showAlert(
       'Erro',
@@ -395,6 +397,7 @@ export async function processAndDownloadForm() {
 
     showAlert('Sucesso', 'O formulário foi preenchido e baixado.');
   } catch (e) {
+    noteError(e);
     console.error(e);
     showAlert('Erro', 'Falha ao salvar o formulário preenchido.');
   } finally {

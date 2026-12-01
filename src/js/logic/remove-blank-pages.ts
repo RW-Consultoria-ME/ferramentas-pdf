@@ -1,3 +1,4 @@
+import { noteError } from '../utils/error-hints.js';
 import { showLoader, hideLoader, showAlert } from '../ui.js';
 import { downloadFile } from '../utils/helpers.js';
 import { state } from '../state.js';
@@ -166,6 +167,7 @@ export async function removeBlankPages() {
       'non-blank.pdf'
     );
   } catch (e) {
+    noteError(e);
     console.error(e);
     showAlert('Erro', 'Não foi possível remover as páginas em branco.');
   } finally {

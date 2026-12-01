@@ -1,3 +1,4 @@
+import { noteError } from '../utils/error-hints.js';
 import { showLoader, hideLoader, showAlert } from '../ui.js';
 import { downloadFile } from '../utils/helpers.js';
 import { state } from '../state.js';
@@ -73,6 +74,7 @@ async function renderVisualSelector() {
       container.appendChild(wrapper);
     }
   } catch (error) {
+    noteError(error);
     console.error('Erro ao renderizar pré-visualizações das páginas:', error);
     showAlert('Erro', 'Falha ao renderizar pré-visualizações das páginas.');
     // 4. ADDED: Reset the flag on error so the user can try again.
@@ -228,6 +230,7 @@ export async function split() {
       visualSelectorRendered = false;
     }
   } catch (e) {
+    noteError(e);
     console.error(e);
     showAlert(
       'Erro',

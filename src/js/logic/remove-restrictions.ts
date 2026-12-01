@@ -1,3 +1,4 @@
+import { noteError } from '../utils/error-hints.js';
 import { showLoader, hideLoader, showAlert } from '../ui.js';
 import {
   downloadFile,
@@ -72,6 +73,7 @@ export async function removeRestrictions() {
       'PDF restrições removidas com sucesso! O arquivo agora é totalmente editável e imprimível.'
     );
   } catch (error: any) {
+    noteError(error);
     console.error('Erro durante a remoção de restrições:', error);
     hideLoader();
     showAlert(
