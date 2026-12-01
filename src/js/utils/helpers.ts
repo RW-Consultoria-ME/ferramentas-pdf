@@ -1,6 +1,8 @@
 import { showLoader, hideLoader, showAlert } from '../ui';
 import { tProgress, tTitle } from '../i18n';
 import { tMessage } from '../i18n';
+import { getDesktop } from './desktop';
+import { saveViaDesktop, trackOutput } from './output';
 
 const STANDARD_SIZES = {
   A4: { width: 595.28, height: 841.89 },
@@ -66,6 +68,13 @@ export const formatBytes = (bytes: any, decimals = 1) => {
 };
 
 export const downloadFile = (blob: any, filename: any) => {
+  // Desktop: o usuário escolhe onde salvar em uma janela "Salvar como".
+  if (getDesktop()) {
+    trackOutput(saveViaDesktop(blob, filename));
+    return;
+  }
+
+  trackOutput(Promise.resolve({ name: filename, size: blob?.size }));
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;

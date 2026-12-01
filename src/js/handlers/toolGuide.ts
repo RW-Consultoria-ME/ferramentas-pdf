@@ -1,4 +1,5 @@
 import { categories } from '../config/tools.js';
+import { getDesktop } from '../utils/desktop.js';
 
 /**
  * Guia didático da interface de ferramenta.
@@ -121,7 +122,11 @@ export function decorateToolInterface(toolId: string) {
       createStepBadge(
         step === 1 ? 'Único passo' : 'Passo final',
         'Processe e baixe',
-        'Clique no botão. O arquivo pronto é baixado automaticamente. Nada é enviado para a internet.'
+        toolId === 'rename-pdfs' && getDesktop()
+          ? 'Clique no botão e confirme. Os próprios arquivos mudam de nome na pasta onde estão.'
+          : getDesktop()
+            ? 'Clique no botão e escolha onde salvar o arquivo pronto. Nada é enviado para a internet.'
+            : 'Clique no botão. O arquivo pronto é baixado automaticamente. Nada é enviado para a internet.'
       ),
       processBtn
     );

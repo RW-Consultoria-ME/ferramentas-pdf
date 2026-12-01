@@ -1,4 +1,5 @@
-import { showLoader, hideLoader, showAlert } from '../ui.js';
+import { showLoader, hideLoader, showAlert, showResult } from '../ui.js';
+import { getDesktop, type DesktopBridge } from '../utils/desktop.js';
 import { downloadFile, readFileAsArrayBuffer } from '../utils/helpers.js';
 import { state } from '../state.js';
 import JSZip from 'jszip';
@@ -301,6 +302,10 @@ function renderPreview() {
   const max = Math.max(names.length, files.length);
   if (max === 0) return;
 
+  // Mesmo tratamento do processamento: a prévia mostra o nome final real,
+  // inclusive o "(2)" de nomes repetidos.
+  const finalNames = dedupeNames(names.map(sanitizeFilename));
+
   const table = document.createElement('table');
   table.className = 'w-full text-sm mt-3';
   const thead = document.createElement('thead');
@@ -334,7 +339,7 @@ function renderPreview() {
       ? 'py-1 text-white truncate max-w-[14rem]'
       : 'py-1 text-red-400';
     tdNew.textContent = name
-      ? sanitizeFilename(name) + (file ? getExtension(file.name) : '')
+      ? finalNames[i] + (file ? getExtension(file.name) : '')
       : '(sem nome)';
 
     tr.append(tdIdx, tdOld, tdNew);
@@ -386,6 +391,12 @@ export function setupRenamePdfsTool() {
   namesSource = null;
   selectedColumn = 0;
 
+  // Desktop: os arquivos são renomeados no local, sem download.
+  if (getDesktop()) {
+    const processBtn = el('process-btn');
+    if (processBtn) processBtn.textContent = 'Renomear arquivos';
+  }
+
   const namesInput = el<HTMLInputElement>('rename-names-input');
   if (namesInput) {
     namesInput.onchange = () => {
@@ -416,6 +427,41 @@ export function setupRenamePdfsTool() {
 // ---------------------------------------------------------------------------
 // Processo
 // ---------------------------------------------------------------------------
+
+async function renameInPlace(
+  desktop: DesktopBridge,
+  files: File[],
+  paths: string[],
+  names: string[]
+) {
+  const pairs = files.map((file, i) => ({
+    from: paths[i],
+    toName: names[i] + getExtension(file.name),
+  }));
+
+  // A confirmação aparece em uma janela do próprio sistema.
+  const result = await desktop.renameFiles(pairs);
+  if (result.canceled) return;
+  if (result.error || !result.renamed) {
+    showAlert('Erro', result.error ?? 'Não foi possível renomear os arquivos.');
+    return;
+  }
+
+  // Os arquivos mudaram de nome no disco: a seleção atual não vale mais.
+  el('clear-files-btn')?.click();
+  renderPreview();
+
+  showResult({
+    message: `${result.renamed.length} arquivo(s) renomeado(s) na própria pasta.`,
+    outputs: result.renamed.map(({ to }) => ({
+      name: to.split(/[\\/]/).pop() ?? to,
+      path: to,
+    })),
+    inputBytes: 0,
+    inputCount: 0,
+    locationLabel: 'Pasta',
+  });
+}
 
 export async function renamePdfs() {
   const files = state.files as File[];
@@ -448,6 +494,17 @@ export async function renamePdfs() {
       'Um ou mais nomes ficaram vazios após remover caracteres inválidos.'
     );
     return;
+  }
+
+  // Desktop: renomeia os próprios arquivos na pasta onde estão.
+  const desktop = getDesktop();
+  if (desktop) {
+    const paths = files.map((f) => desktop.getFilePath(f));
+    if (paths.every((p) => p.length > 0)) {
+      await renameInPlace(desktop, files, paths, names);
+      return;
+    }
+    // Sem caminho no disco (arquivo virtual): segue pelo fluxo de cópia.
   }
 
   showLoader('Renomeando arquivos...');

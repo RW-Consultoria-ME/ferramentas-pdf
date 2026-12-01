@@ -4,6 +4,14 @@ import { tesseractLanguages } from './config/tesseract-languages.js';
 import { tTitle, tMessage, tProgress, tInterface, tConsole, tComment } from './i18n.js';
 import { renderIcons } from './utils/icons.js';
 import Sortable from 'sortablejs';
+import { getDesktop } from './utils/desktop.js';
+import {
+  describeSizeChange,
+  flushResults,
+  hasPendingOutputs,
+  registerResultPresenter,
+  type ResultSummary,
+} from './utils/output.js';
 
 // Centralizando seleção de elementos DOM
 export const dom = {
@@ -19,6 +27,8 @@ export const dom = {
   alertMessage: document.getElementById('alert-message'),
   alertOkBtn: document.getElementById('alert-ok'),
   alertIcon: document.getElementById('alert-icon'),
+  alertDetails: document.getElementById('alert-details'),
+  alertSecondaryBtn: document.getElementById('alert-secondary'),
   heroSection: document.getElementById('hero-section'),
   featuresSection: document.getElementById('features-section'),
   toolsHeader: document.getElementById('tools-header'),
@@ -52,10 +62,26 @@ const alertIconFor = (title: string) => {
   return { icon: 'info', cls: 'text-indigo-300' };
 };
 
-export const showAlert = (title: any, message: any) => {
-  const displayTitle = tTitle(title);
+const isSuccessTitle = (title: string) =>
+  alertIconFor(title).icon === 'check-circle-2';
+const isErrorTitle = (title: string) =>
+  alertIconFor(title).icon === 'alert-circle';
+
+/** Limpa a área de detalhes/ação extra usada pela janela de resultado. */
+const resetAlertExtras = () => {
+  if (dom.alertDetails) {
+    dom.alertDetails.textContent = '';
+    dom.alertDetails.classList.add('hidden');
+  }
+  if (dom.alertSecondaryBtn) {
+    dom.alertSecondaryBtn.classList.add('hidden');
+    dom.alertSecondaryBtn.onclick = null;
+  }
+};
+
+const openAlert = (displayTitle: string, displayMessage: string) => {
   dom.alertTitle.textContent = displayTitle;
-  dom.alertMessage.textContent = tMessage(message);
+  dom.alertMessage.textContent = displayMessage;
   if (dom.alertIcon) {
     const { icon, cls } = alertIconFor(String(displayTitle));
     dom.alertIcon.className = `mx-auto w-12 h-12 mb-3 ${cls}`;
@@ -66,7 +92,140 @@ export const showAlert = (title: any, message: any) => {
   dom.alertOkBtn?.focus();
 };
 
+export const showAlert = (title: any, message: any) => {
+  const displayTitle = String(tTitle(title));
+
+  // Sucesso com arquivo gerado: vira a janela de resultado (nome, tamanho,
+  // pasta), exibida assim que o arquivo terminar de ser salvo.
+  if (isSuccessTitle(displayTitle) && hasPendingOutputs()) {
+    flushResults(String(message ?? ''));
+    return;
+  }
+
+  resetAlertExtras();
+  openAlert(displayTitle, tMessage(message));
+};
+
 export const hideAlert = () => dom.alertModal.classList.add('hidden');
+
+const MAX_LISTED_OUTPUTS = 4;
+
+/**
+ * Janela de resultado: o que foi gerado, tamanho antes/depois e onde está.
+ * Substitui o alerta genérico de "Sucesso".
+ */
+export const showResult = (summary: ResultSummary) => {
+  const saved = summary.outputs.filter((o) => !o.canceled && !o.error);
+  const failed = summary.outputs.filter((o) => o.error);
+
+  if (saved.length === 0) {
+    resetAlertExtras();
+    if (failed.length > 0) {
+      openAlert(
+        'Erro',
+        `Não foi possível salvar o arquivo: ${failed[0].error}`
+      );
+    } else {
+      openAlert(
+        'Salvamento cancelado',
+        'O arquivo foi processado, mas não foi salvo. Clique em processar de novo para escolher onde salvar.'
+      );
+    }
+    return;
+  }
+
+  // Um erro já visível tem prioridade sobre o resumo automático.
+  const alertOpen = !dom.alertModal.classList.contains('hidden');
+  if (alertOpen && isErrorTitle(dom.alertTitle.textContent ?? '')) return;
+
+  resetAlertExtras();
+
+  const details = dom.alertDetails;
+  if (details) {
+    const list = document.createElement('ul');
+    list.className = 'result-files';
+    saved.slice(0, MAX_LISTED_OUTPUTS).forEach((o) => {
+      const li = document.createElement('li');
+      const name = document.createElement('span');
+      name.className = 'result-files__name';
+      name.textContent = o.name;
+      name.title = o.path ?? o.name;
+      li.appendChild(name);
+      if (typeof o.size === 'number') {
+        const size = document.createElement('span');
+        size.className = 'result-files__size';
+        size.textContent = formatBytes(o.size);
+        li.appendChild(size);
+      }
+      list.appendChild(li);
+    });
+    details.appendChild(list);
+
+    if (saved.length > MAX_LISTED_OUTPUTS) {
+      const more = document.createElement('p');
+      more.className = 'result-note';
+      more.textContent = `… e mais ${saved.length - MAX_LISTED_OUTPUTS} arquivo(s)`;
+      details.appendChild(more);
+    }
+
+    const outputBytes = saved.reduce((sum, o) => sum + (o.size ?? 0), 0);
+    if (summary.inputBytes > 0 && outputBytes > 0) {
+      const compare = document.createElement('p');
+      compare.className = 'result-compare';
+      const inputLabel =
+        summary.inputCount > 1 ? ` (${summary.inputCount} arquivos)` : '';
+      compare.textContent = `Antes: ${formatBytes(summary.inputBytes)}${inputLabel}  →  Depois: ${formatBytes(outputBytes)}`;
+      const change =
+        summary.inputCount === 1 && saved.length === 1
+          ? describeSizeChange(summary.inputBytes, outputBytes)
+          : '';
+      if (change) {
+        const badge = document.createElement('span');
+        badge.className = 'result-badge';
+        badge.textContent = change;
+        compare.appendChild(badge);
+      }
+      details.appendChild(compare);
+    }
+
+    const where = document.createElement('p');
+    where.className = 'result-note';
+    const firstPath = saved.find((o) => o.path)?.path;
+    if (firstPath) {
+      where.textContent = `${summary.locationLabel ?? 'Salvo em'}: ${firstPath.replace(/[\\/][^\\/]*$/, '')}`;
+    } else {
+      where.textContent =
+        'Salvo na pasta de downloads do navegador (geralmente "Downloads").';
+    }
+    details.appendChild(where);
+
+    if (failed.length > 0 || saved.length < summary.outputs.length) {
+      const skipped = document.createElement('p');
+      skipped.className = 'result-note result-note--warn';
+      skipped.textContent = `${summary.outputs.length - saved.length} arquivo(s) não foram salvos.`;
+      details.appendChild(skipped);
+    }
+
+    details.classList.remove('hidden');
+
+    const desktop = getDesktop();
+    if (desktop && firstPath && dom.alertSecondaryBtn) {
+      dom.alertSecondaryBtn.classList.remove('hidden');
+      dom.alertSecondaryBtn.onclick = () => desktop.showInFolder(firstPath);
+    }
+  }
+
+  openAlert(
+    'Pronto',
+    summary.message
+      ? tMessage(summary.message)
+      : saved.length > 1
+        ? `${saved.length} arquivos gerados.`
+        : 'Arquivo gerado.'
+  );
+};
+
+registerResultPresenter(showResult);
 
 export const switchView = (view: any) => {
   if (view === 'grid') {

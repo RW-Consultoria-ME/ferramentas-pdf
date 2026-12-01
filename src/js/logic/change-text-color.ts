@@ -74,7 +74,8 @@ export async function setupTextColorTool() {
   const originalCanvas = document.getElementById('original-canvas');
   const colorInput = document.getElementById('text-color-input');
 
-  if (!originalCanvas || !colorInput) return;
+  // A interface abre antes do upload; sem arquivo ainda não há o que prever.
+  if (!originalCanvas || !colorInput || !state.files[0]) return;
 
   // Debounce the preview update for performance
   colorInput.addEventListener('input', () => {
