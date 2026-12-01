@@ -1,4 +1,3 @@
-import createModule from '@neslinesli93/qpdf-wasm';
 import { showLoader, hideLoader, showAlert } from '../ui';
 import { tProgress, tTitle } from '../i18n';
 import { tMessage } from '../i18n';
@@ -163,6 +162,8 @@ export async function initializeQpdf() {
 
   showLoader(tProgress('Iniciando o motor PDF...'));
   try {
+    // Carregado sob demanda: só as ferramentas baseadas em qpdf precisam dele.
+    const { default: createModule } = await import('@neslinesli93/qpdf-wasm');
     qpdfInstance = await createModule({
       locateFile: () => 'qpdf.wasm',
     });

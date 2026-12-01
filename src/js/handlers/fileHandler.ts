@@ -9,21 +9,23 @@ import {
 } from '../ui.js';
 import { formatIsoDate, readFileAsArrayBuffer } from '../utils/helpers.js';
 import { setupCanvasEditor } from '../canvasEditor.js';
-import { toolLogic } from '../logic/index.js';
-import { renderDuplicateOrganizeThumbnails } from '../logic/duplicate-organize.js';
-import { PDFDocument as PDFLibDocument } from 'pdf-lib';
-import { icons, createIcons } from 'lucide';
+import { loadToolLogic } from '../logic/index.js';
+import { renderIcons } from '../utils/icons.js';
 import Sortable from 'sortablejs';
 import {
   multiFileTools,
   simpleTools,
   singlePdfLoadTools,
 } from '../config/pdf-tools.js';
-import * as pdfjsLib from 'pdfjs-dist';
+import { loadPdfjs } from '../utils/pdfjs.js';
 
 async function handleSinglePdfUpload(toolId, file) {
   showLoader('Loading PDF...');
   try {
+    const [{ PDFDocument: PDFLibDocument }, logic] = await Promise.all([
+      import('pdf-lib'),
+      loadToolLogic(toolId),
+    ]);
     const pdfBytes = await readFileAsArrayBuffer(file);
     state.pdfDoc = await PDFLibDocument.load(pdfBytes as ArrayBuffer, {
       ignoreEncryption: true,
@@ -53,11 +55,8 @@ async function handleSinglePdfUpload(toolId, file) {
     if (processBtn) {
       (processBtn as HTMLButtonElement).disabled = false;
       processBtn.classList.remove('hidden');
-      const logic = toolLogic[toolId];
       if (logic) {
-        const func =
-          typeof logic.process === 'function' ? logic.process : logic;
-        processBtn.onclick = func;
+        processBtn.onclick = logic.process ?? null;
       }
     }
 
@@ -88,7 +87,7 @@ async function handleSinglePdfUpload(toolId, file) {
         );
 
         rotateAllControls.classList.remove('hidden');
-        createIcons({ icons });
+        renderIcons();
 
         const rotateAll = (direction) => {
           document.querySelectorAll('.page-rotator-item').forEach((item) => {
@@ -110,6 +109,9 @@ async function handleSinglePdfUpload(toolId, file) {
     }
 
     if (toolId === 'duplicate-organize') {
+      const { renderDuplicateOrganizeThumbnails } = await import(
+        '../logic/duplicate-organize.js'
+      );
       await renderDuplicateOrganizeThumbnails();
     }
     if (['crop', 'redact'].includes(toolId)) {
@@ -121,6 +123,7 @@ async function handleSinglePdfUpload(toolId, file) {
       showLoader('Analisando metadados completos do PDF...');
 
       try {
+        const pdfjsLib = await loadPdfjs();
         const pdfBytes = await readFileAsArrayBuffer(state.files[0]);
         const pdfjsDoc = await pdfjsLib.getDocument({
           data: pdfBytes as ArrayBuffer,
@@ -410,11 +413,11 @@ async function handleSinglePdfUpload(toolId, file) {
 
         fieldWrapper.append(keyInput, valueInput, removeBtn);
         container.appendChild(fieldWrapper);
-        createIcons({ icons });
+        renderIcons();
       };
 
       form.classList.remove('hidden');
-      createIcons({ icons });
+      renderIcons();
     }
 
     if (toolId === 'cropper') {
@@ -424,11 +427,11 @@ async function handleSinglePdfUpload(toolId, file) {
     }
 
     if (toolId === 'page-dimensions') {
-      toolLogic['page-dimensions']();
+      logic?.process?.();
     }
 
-    if (toolLogic[toolId] && typeof toolLogic[toolId].setup === 'function') {
-      toolLogic[toolId].setup();
+    if (logic && typeof logic.setup === 'function') {
+      logic.setup();
     }
   } catch (e) {
     hideLoader();
@@ -446,6 +449,7 @@ async function handleMultiFileUpload(toolId) {
     toolId === 'alternate-merge' ||
     toolId === 'reverse-pages'
   ) {
+    const { PDFDocument: PDFLibDocument } = await import('pdf-lib');
     const pdfFilesUnloaded: File[] = [];
 
     state.files.forEach((file) => {
@@ -488,20 +492,17 @@ async function handleMultiFileUpload(toolId) {
     }
   }
 
+  const logic = await loadToolLogic(toolId);
   const processBtn = document.getElementById('process-btn');
   if (processBtn) {
     (processBtn as HTMLButtonElement).disabled = false;
-    const logic = toolLogic[toolId];
     if (logic) {
-      const func = typeof logic.process === 'function' ? logic.process : logic;
-      processBtn.onclick = func;
+      processBtn.onclick = logic.process ?? null;
     }
   }
 
-  if (toolId === 'merge') {
-    toolLogic.merge.setup();
-  } else if (toolId === 'alternate-merge') {
-    toolLogic['alternate-merge'].setup();
+  if (toolId === 'merge' || toolId === 'alternate-merge') {
+    logic.setup();
   } else if (toolId === 'image-to-pdf') {
     const imageList = document.getElementById('image-list');
     imageList.textContent = ''; // Clear safely
@@ -553,7 +554,7 @@ export function setupFileInputHandler(toolId) {
     const fileControls = document.getElementById('file-controls');
     if (fileControls) {
       fileControls.classList.remove('hidden');
-      createIcons({ icons });
+      renderIcons();
     }
 
     if (isMultiFileTool) {
@@ -570,13 +571,9 @@ export function setupFileInputHandler(toolId) {
       const processBtn = document.getElementById('process-btn');
       if (processBtn) {
         (processBtn as HTMLButtonElement).disabled = false;
-        processBtn.onclick = () => {
-          const logic = toolLogic[toolId];
-          if (logic) {
-            const func =
-              typeof logic.process === 'function' ? logic.process : logic;
-            func();
-          }
+        processBtn.onclick = async () => {
+          const logic = await loadToolLogic(toolId);
+          logic?.process?.();
         };
       }
     } else if (toolId === 'edit') {

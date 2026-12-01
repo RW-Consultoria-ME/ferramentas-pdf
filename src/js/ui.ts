@@ -2,7 +2,7 @@ import { resetState, restoreScrollPosition } from './state.js';
 import { formatBytes } from './utils/helpers.js';
 import { tesseractLanguages } from './config/tesseract-languages.js';
 import { tTitle, tMessage, tProgress, tInterface, tConsole, tComment } from './i18n.js';
-import { icons, createIcons } from 'lucide';
+import { renderIcons } from './utils/icons.js';
 import Sortable from 'sortablejs';
 
 // Centralizando seleção de elementos DOM
@@ -60,7 +60,7 @@ export const showAlert = (title: any, message: any) => {
     const { icon, cls } = alertIconFor(String(displayTitle));
     dom.alertIcon.className = `mx-auto w-12 h-12 mb-3 ${cls}`;
     dom.alertIcon.innerHTML = `<i data-lucide="${icon}" class="w-12 h-12"></i>`;
-    createIcons({ icons });
+    renderIcons();
   }
   dom.alertModal.classList.remove('hidden');
   dom.alertOkBtn?.focus();
@@ -227,7 +227,7 @@ export const renderPageThumbnails = async (toolId: any, pdfDoc: any) => {
     }
 
     container.appendChild(wrapper);
-    createIcons({ icons });
+    renderIcons();
   }
 
   if (toolId === 'organize') {

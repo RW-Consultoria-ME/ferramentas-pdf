@@ -1,7 +1,7 @@
 import { showLoader, hideLoader, showAlert } from './ui.js';
 import { state } from './state.js';
-import { toolLogic } from './logic/index.js';
-import { icons, createIcons } from 'lucide';
+import { loadToolLogic } from './logic/index.js';
+import { renderIcons } from './utils/icons.js';
 
 const editorState = {
   pdf: null,
@@ -222,7 +222,7 @@ export async function setupCanvasEditor(toolId: any) {
 
   pageNav.append(prevButton, pageInfo, nextButton);
 
-  createIcons({ icons });
+  renderIcons();
 
   document.getElementById('prev-page').addEventListener('click', () => {
     if (editorState.currentPageNum > 1)
@@ -287,9 +287,8 @@ export async function setupCanvasEditor(toolId: any) {
         );
         return;
       }
-      const success = await toolLogic['crop-pdf'].process(
-        editorState.cropBoxes
-      );
+      const cropLogic = await loadToolLogic('crop-pdf');
+      const success = await cropLogic.process(editorState.cropBoxes);
       if (success) {
         showAlert(
           'Sucesso!',

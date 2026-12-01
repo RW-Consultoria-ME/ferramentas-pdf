@@ -1,16 +1,10 @@
 import { categories } from './config/tools.js';
 import { dom, switchView, hideAlert } from './ui.js';
 import { setupToolInterface } from './handlers/toolSelectionHandler.js';
-import { createIcons, icons } from 'lucide';
-import * as pdfjsLib from 'pdfjs-dist';
+import { renderIcons } from './utils/icons.js';
 import '../css/styles.css';
 
 const init = () => {
-  pdfjsLib.GlobalWorkerOptions.workerSrc = new URL(
-    'pdfjs-dist/build/pdf.worker.min.mjs',
-    import.meta.url
-  ).toString();
-
   // Desktop (Electron): layout compacto, sem marketing, foco nas ferramentas.
   const isDesktop = /Electron/i.test(navigator.userAgent);
   if (isDesktop) {
@@ -259,7 +253,7 @@ const init = () => {
     });
   }
 
-  createIcons({ icons });
+  renderIcons();
   console.log('Please share our tool and share the love!');
 };
 

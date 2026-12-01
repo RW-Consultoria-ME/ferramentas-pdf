@@ -1,146 +1,226 @@
-import { merge, setupMergeTool } from './merge.js';
-import { setupSplitTool, split } from './split.js';
-import { encrypt } from './encrypt.js';
-import { decrypt } from './decrypt.js';
-import { organize } from './organize.js';
-import { rotate } from './rotate.js';
-import { addPageNumbers } from './add-page-numbers.js';
-import { pdfToJpg } from './pdf-to-jpg.js';
-import { jpgToPdf } from './jpg-to-pdf.js';
-import { scanToPdf } from './scan-to-pdf.js';
-import { compress } from './compress.js';
-import { pdfToGreyscale } from './pdf-to-greyscale.js';
-import { pdfToZip } from './pdf-to-zip.js';
-import { editMetadata } from './edit-metadata.js';
-import { removeMetadata } from './remove-metadata.js';
-import { flatten } from './flatten.js';
-import { pdfToPng } from './pdf-to-png.js';
-import { pngToPdf } from './png-to-pdf.js';
-import { pdfToWebp } from './pdf-to-webp.js';
-import { webpToPdf } from './webp-to-pdf.js';
-import { deletePages } from './delete-pages.js';
-import { addBlankPage } from './add-blank-page.js';
-import { extractPages } from './extract-pages.js';
-import { addWatermark, setupWatermarkUI } from './add-watermark.js';
-import { addHeaderFooter } from './add-header-footer.js';
-import { imageToPdf } from './image-to-pdf.js';
-import { changePermissions } from './change-permissions.js';
-import { pdfToMarkdown } from './pdf-to-markdown.js';
-import { txtToPdf } from './txt-to-pdf.js';
-import { invertColors } from './invert-colors.js';
-// import { viewMetadata } from './view-metadata.js';
-import { reversePages } from './reverse-pages.js';
-// import { mdToPdf } from './md-to-pdf.js';
-import { svgToPdf } from './svg-to-pdf.js';
-import { bmpToPdf } from './bmp-to-pdf.js';
-import { heicToPdf } from './heic-to-pdf.js';
-import { tiffToPdf } from './tiff-to-pdf.js';
-import { pdfToBmp } from './pdf-to-bmp.js';
-import { pdfToTiff } from './pdf-to-tiff.js';
-import { splitInHalf } from './split-in-half.js';
-import { analyzeAndDisplayDimensions } from './page-dimensions.js';
-import { nUpTool, setupNUpUI } from './n-up.js';
-import { processAndSave } from './duplicate-organize.js';
-import { combineToSinglePage } from './combine-single-page.js';
-import { fixDimensions, setupFixDimensionsUI } from './fix-dimensions.js';
-import { changeBackgroundColor } from './change-background-color.js';
-import { changeTextColor, setupTextColorTool } from './change-text-color.js';
-import { setupCompareTool } from './compare-pdfs.js';
-import { setupOcrTool } from './ocr-pdf.js';
-import { pdfToWord } from './pdf-to-word.js';
-import { wordToPdf } from './word-to-pdf.js';
-import { applyAndSaveSignatures, setupSignTool } from './sign-pdf.js';
-import {
-  removeAnnotations,
-  setupRemoveAnnotationsTool,
-} from './remove-annotations.js';
-import { setupCropperTool } from './cropper.js';
-import { processAndDownloadForm, setupFormFiller } from './form-filler.js';
-import { posterize, setupPosterizeTool } from './posterize.js';
-import {
-  removeBlankPages,
-  setupRemoveBlankPagesTool,
-} from './remove-blank-pages.js';
-import { alternateMerge, setupAlternateMergeTool } from './alternate-merge.js';
-import { linearizePdf } from './linearize.js';
-import { addAttachments, setupAddAttachmentsTool } from './add-attachments.js';
-import { sanitizePdf } from './sanitize-pdf.js';
-import { removeRestrictions } from './remove-restrictions.js';
-import { renamePdfs, setupRenamePdfsTool } from './rename-pdfs.js';
+import { loadPdfjs } from '../utils/pdfjs.js';
 
-export const toolLogic = {
-  merge: { process: merge, setup: setupMergeTool },
-  split: { process: split, setup: setupSplitTool },
-  encrypt,
-  decrypt,
-  'remove-restrictions': removeRestrictions,
-  organize,
-  rotate,
-  'add-page-numbers': addPageNumbers,
-  'pdf-to-jpg': pdfToJpg,
-  'jpg-to-pdf': jpgToPdf,
-  'scan-to-pdf': scanToPdf,
-  compress,
-  'pdf-to-greyscale': pdfToGreyscale,
-  'pdf-to-zip': pdfToZip,
-  'edit-metadata': editMetadata,
-  'remove-metadata': removeMetadata,
-  flatten,
-  'pdf-to-png': pdfToPng,
-  'png-to-pdf': pngToPdf,
-  'pdf-to-webp': pdfToWebp,
-  'webp-to-pdf': webpToPdf,
-  'delete-pages': deletePages,
-  'add-blank-page': addBlankPage,
-  'extract-pages': extractPages,
-  'add-watermark': { process: addWatermark, setup: setupWatermarkUI },
-  'add-header-footer': addHeaderFooter,
-  'image-to-pdf': imageToPdf,
-  'change-permissions': changePermissions,
-  'pdf-to-markdown': pdfToMarkdown,
-  'txt-to-pdf': txtToPdf,
-  'invert-colors': invertColors,
-  'reverse-pages': reversePages,
-  // 'md-to-pdf': mdToPdf,
-  'svg-to-pdf': svgToPdf,
-  'bmp-to-pdf': bmpToPdf,
-  'heic-to-pdf': heicToPdf,
-  'tiff-to-pdf': tiffToPdf,
-  'pdf-to-bmp': pdfToBmp,
-  'pdf-to-tiff': pdfToTiff,
-  'split-in-half': splitInHalf,
-  'page-dimensions': analyzeAndDisplayDimensions,
-  'n-up': { process: nUpTool, setup: setupNUpUI },
-  'duplicate-organize': { process: processAndSave },
-  'combine-single-page': combineToSinglePage,
-  'fix-dimensions': { process: fixDimensions, setup: setupFixDimensionsUI },
-  'change-background-color': changeBackgroundColor,
-  'change-text-color': { process: changeTextColor, setup: setupTextColorTool },
-  'compare-pdfs': { setup: setupCompareTool },
-  'ocr-pdf': { setup: setupOcrTool },
-  'pdf-to-word': pdfToWord,
-  'word-to-pdf': wordToPdf,
-  'sign-pdf': { process: applyAndSaveSignatures, setup: setupSignTool },
-  'remove-annotations': {
-    process: removeAnnotations,
-    setup: setupRemoveAnnotationsTool,
-  },
-  cropper: { setup: setupCropperTool },
-  'form-filler': { process: processAndDownloadForm, setup: setupFormFiller },
-  posterize: { process: posterize, setup: setupPosterizeTool },
-  'remove-blank-pages': {
-    process: removeBlankPages,
-    setup: setupRemoveBlankPagesTool,
-  },
-  'alternate-merge': {
-    process: alternateMerge,
-    setup: setupAlternateMergeTool,
-  },
-  linearize: linearizePdf,
-  'add-attachments': {
-    process: addAttachments,
-    setup: setupAddAttachmentsTool,
-  },
-  'sanitize-pdf': sanitizePdf,
-  'rename-pdfs': { process: renamePdfs, setup: setupRenamePdfsTool },
+/**
+ * Registro das ferramentas com carregamento sob demanda.
+ *
+ * Cada ferramenta vira um chunk separado, baixado apenas quando o usuário a
+ * abre. Assim a tela inicial não carrega OCR, conversores, assinatura etc.
+ */
+
+export type ToolLogic = {
+  process?: (...args: any[]) => any;
+  setup?: (...args: any[]) => any;
 };
+
+type ToolLoader = () => Promise<ToolLogic>;
+
+const toolLoaders: Record<string, ToolLoader> = {
+  merge: () =>
+    import('./merge.js').then((m) => ({
+      process: m.merge,
+      setup: m.setupMergeTool,
+    })),
+  split: () =>
+    import('./split.js').then((m) => ({
+      process: m.split,
+      setup: m.setupSplitTool,
+    })),
+  encrypt: () => import('./encrypt.js').then((m) => ({ process: m.encrypt })),
+  decrypt: () => import('./decrypt.js').then((m) => ({ process: m.decrypt })),
+  'remove-restrictions': () =>
+    import('./remove-restrictions.js').then((m) => ({
+      process: m.removeRestrictions,
+    })),
+  organize: () =>
+    import('./organize.js').then((m) => ({ process: m.organize })),
+  rotate: () => import('./rotate.js').then((m) => ({ process: m.rotate })),
+  'add-page-numbers': () =>
+    import('./add-page-numbers.js').then((m) => ({
+      process: m.addPageNumbers,
+    })),
+  'pdf-to-jpg': () =>
+    import('./pdf-to-jpg.js').then((m) => ({ process: m.pdfToJpg })),
+  'jpg-to-pdf': () =>
+    import('./jpg-to-pdf.js').then((m) => ({ process: m.jpgToPdf })),
+  'scan-to-pdf': () =>
+    import('./scan-to-pdf.js').then((m) => ({ process: m.scanToPdf })),
+  compress: () =>
+    import('./compress.js').then((m) => ({ process: m.compress })),
+  'pdf-to-greyscale': () =>
+    import('./pdf-to-greyscale.js').then((m) => ({
+      process: m.pdfToGreyscale,
+    })),
+  'pdf-to-zip': () =>
+    import('./pdf-to-zip.js').then((m) => ({ process: m.pdfToZip })),
+  'edit-metadata': () =>
+    import('./edit-metadata.js').then((m) => ({ process: m.editMetadata })),
+  'remove-metadata': () =>
+    import('./remove-metadata.js').then((m) => ({
+      process: m.removeMetadata,
+    })),
+  flatten: () => import('./flatten.js').then((m) => ({ process: m.flatten })),
+  'pdf-to-png': () =>
+    import('./pdf-to-png.js').then((m) => ({ process: m.pdfToPng })),
+  'png-to-pdf': () =>
+    import('./png-to-pdf.js').then((m) => ({ process: m.pngToPdf })),
+  'pdf-to-webp': () =>
+    import('./pdf-to-webp.js').then((m) => ({ process: m.pdfToWebp })),
+  'webp-to-pdf': () =>
+    import('./webp-to-pdf.js').then((m) => ({ process: m.webpToPdf })),
+  'delete-pages': () =>
+    import('./delete-pages.js').then((m) => ({ process: m.deletePages })),
+  'add-blank-page': () =>
+    import('./add-blank-page.js').then((m) => ({ process: m.addBlankPage })),
+  'extract-pages': () =>
+    import('./extract-pages.js').then((m) => ({ process: m.extractPages })),
+  'add-watermark': () =>
+    import('./add-watermark.js').then((m) => ({
+      process: m.addWatermark,
+      setup: m.setupWatermarkUI,
+    })),
+  'add-header-footer': () =>
+    import('./add-header-footer.js').then((m) => ({
+      process: m.addHeaderFooter,
+    })),
+  'image-to-pdf': () =>
+    import('./image-to-pdf.js').then((m) => ({ process: m.imageToPdf })),
+  'change-permissions': () =>
+    import('./change-permissions.js').then((m) => ({
+      process: m.changePermissions,
+    })),
+  'pdf-to-markdown': () =>
+    import('./pdf-to-markdown.js').then((m) => ({
+      process: m.pdfToMarkdown,
+    })),
+  'txt-to-pdf': () =>
+    import('./txt-to-pdf.js').then((m) => ({ process: m.txtToPdf })),
+  'invert-colors': () =>
+    import('./invert-colors.js').then((m) => ({ process: m.invertColors })),
+  'reverse-pages': () =>
+    import('./reverse-pages.js').then((m) => ({ process: m.reversePages })),
+  'svg-to-pdf': () =>
+    import('./svg-to-pdf.js').then((m) => ({ process: m.svgToPdf })),
+  'bmp-to-pdf': () =>
+    import('./bmp-to-pdf.js').then((m) => ({ process: m.bmpToPdf })),
+  'heic-to-pdf': () =>
+    import('./heic-to-pdf.js').then((m) => ({ process: m.heicToPdf })),
+  'tiff-to-pdf': () =>
+    import('./tiff-to-pdf.js').then((m) => ({ process: m.tiffToPdf })),
+  'pdf-to-bmp': () =>
+    import('./pdf-to-bmp.js').then((m) => ({ process: m.pdfToBmp })),
+  'pdf-to-tiff': () =>
+    import('./pdf-to-tiff.js').then((m) => ({ process: m.pdfToTiff })),
+  'split-in-half': () =>
+    import('./split-in-half.js').then((m) => ({ process: m.splitInHalf })),
+  'page-dimensions': () =>
+    import('./page-dimensions.js').then((m) => ({
+      process: m.analyzeAndDisplayDimensions,
+    })),
+  'n-up': () =>
+    import('./n-up.js').then((m) => ({
+      process: m.nUpTool,
+      setup: m.setupNUpUI,
+    })),
+  'duplicate-organize': () =>
+    import('./duplicate-organize.js').then((m) => ({
+      process: m.processAndSave,
+    })),
+  'combine-single-page': () =>
+    import('./combine-single-page.js').then((m) => ({
+      process: m.combineToSinglePage,
+    })),
+  'fix-dimensions': () =>
+    import('./fix-dimensions.js').then((m) => ({
+      process: m.fixDimensions,
+      setup: m.setupFixDimensionsUI,
+    })),
+  'change-background-color': () =>
+    import('./change-background-color.js').then((m) => ({
+      process: m.changeBackgroundColor,
+    })),
+  'change-text-color': () =>
+    import('./change-text-color.js').then((m) => ({
+      process: m.changeTextColor,
+      setup: m.setupTextColorTool,
+    })),
+  'compare-pdfs': () =>
+    import('./compare-pdfs.js').then((m) => ({ setup: m.setupCompareTool })),
+  'ocr-pdf': () =>
+    import('./ocr-pdf.js').then((m) => ({ setup: m.setupOcrTool })),
+  'pdf-to-word': () =>
+    import('./pdf-to-word.js').then((m) => ({ process: m.pdfToWord })),
+  'word-to-pdf': () =>
+    import('./word-to-pdf.js').then((m) => ({ process: m.wordToPdf })),
+  'sign-pdf': () =>
+    import('./sign-pdf.js').then((m) => ({
+      process: m.applyAndSaveSignatures,
+      setup: m.setupSignTool,
+    })),
+  'remove-annotations': () =>
+    import('./remove-annotations.js').then((m) => ({
+      process: m.removeAnnotations,
+      setup: m.setupRemoveAnnotationsTool,
+    })),
+  cropper: () =>
+    import('./cropper.js').then((m) => ({ setup: m.setupCropperTool })),
+  'form-filler': () =>
+    import('./form-filler.js').then((m) => ({
+      process: m.processAndDownloadForm,
+      setup: m.setupFormFiller,
+    })),
+  posterize: () =>
+    import('./posterize.js').then((m) => ({
+      process: m.posterize,
+      setup: m.setupPosterizeTool,
+    })),
+  'remove-blank-pages': () =>
+    import('./remove-blank-pages.js').then((m) => ({
+      process: m.removeBlankPages,
+      setup: m.setupRemoveBlankPagesTool,
+    })),
+  'alternate-merge': () =>
+    import('./alternate-merge.js').then((m) => ({
+      process: m.alternateMerge,
+      setup: m.setupAlternateMergeTool,
+    })),
+  linearize: () =>
+    import('./linearize.js').then((m) => ({ process: m.linearizePdf })),
+  'add-attachments': () =>
+    import('./add-attachments.js').then((m) => ({
+      process: m.addAttachments,
+      setup: m.setupAddAttachmentsTool,
+    })),
+  'sanitize-pdf': () =>
+    import('./sanitize-pdf.js').then((m) => ({ process: m.sanitizePdf })),
+  'rename-pdfs': () =>
+    import('./rename-pdfs.js').then((m) => ({
+      process: m.renamePdfs,
+      setup: m.setupRenamePdfsTool,
+    })),
+};
+
+const loaded = new Map<string, Promise<ToolLogic | null>>();
+
+/** IDs de ferramentas que possuem lógica registrada. */
+export const toolLogicIds = Object.keys(toolLoaders);
+
+/**
+ * Carrega (uma única vez) a lógica de uma ferramenta.
+ * Retorna `null` para ferramentas sem lógica registrada (ex.: só interface).
+ */
+export function loadToolLogic(toolId: string): Promise<ToolLogic | null> {
+  const cached = loaded.get(toolId);
+  if (cached) return cached;
+
+  const loader = toolLoaders[toolId];
+  const promise: Promise<ToolLogic | null> = Promise.all([
+    loader ? loader() : Promise.resolve(null),
+    // Ferramentas e telas de prévia usam o pdf.js via global `pdfjsLib`.
+    loadPdfjs(),
+  ]).then(([logic]) => logic);
+
+  loaded.set(toolId, promise);
+  // Falha de carregamento não fica em cache: permite tentar de novo.
+  promise.catch(() => loaded.delete(toolId));
+  return promise;
+}

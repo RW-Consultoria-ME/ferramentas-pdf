@@ -4,7 +4,7 @@ import { downloadFile, readFileAsArrayBuffer } from '../utils/helpers.js';
 import { state } from '../state.js';
 import Tesseract from 'tesseract.js';
 import { PDFDocument as PDFLibDocument, StandardFonts, rgb } from 'pdf-lib';
-import { icons, createIcons } from 'lucide';
+import { renderIcons } from '../utils/icons.js';
 import { tMessage, tProgress } from '../i18n.js';
 
 let searchablePdfBytes: any = null;
@@ -213,7 +213,7 @@ async function runOCR() {
     document.getElementById('ocr-progress').classList.add('hidden');
     document.getElementById('ocr-results').classList.remove('hidden');
 
-    createIcons({ icons });
+    renderIcons();
     // @ts-expect-error TS(2339) FIXME: Property 'value' does not exist on type 'HTMLEleme... Remove this comment to see the full error message
     document.getElementById('ocr-text-output').value = tMessage(fullText.trim());
 
@@ -238,7 +238,7 @@ async function runOCR() {
         icon.setAttribute('data-lucide', 'check');
         icon.className = 'w-4 h-4 text-green-400';
         button.appendChild(icon);
-        createIcons({ icons });
+        renderIcons();
 
         setTimeout(() => {
           const currentButton = document.getElementById('copy-text-btn');
@@ -248,7 +248,7 @@ async function runOCR() {
             resetIcon.setAttribute('data-lucide', 'clipboard-copy');
             resetIcon.className = 'w-4 h-4 text-gray-300';
             currentButton.appendChild(resetIcon);
-            createIcons({ icons });
+            renderIcons();
           }
         }, 2000);
       });

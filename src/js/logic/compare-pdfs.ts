@@ -1,6 +1,6 @@
 import { showLoader, hideLoader, showAlert } from '../ui.js';
 import { readFileAsArrayBuffer } from '../utils/helpers.js';
-import { icons, createIcons } from 'lucide';
+import { renderIcons } from '../utils/icons.js';
 
 const state = {
   pdfDoc1: null,
@@ -117,7 +117,7 @@ async function setupFileInput(inputId: any, docKey: any, displayId: any) {
 
     // 5. Append the safe elements to the container
     displayDiv.append(icon, p);
-    createIcons({ icons });
+    renderIcons();
 
     try {
       showLoader(`Loading ${file.name}...`);

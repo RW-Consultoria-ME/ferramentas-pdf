@@ -2,7 +2,7 @@ import { showLoader, hideLoader, showAlert } from '../ui.js';
 import { downloadFile } from '../utils/helpers.js';
 import { state } from '../state.js';
 import Sortable from 'sortablejs';
-import { icons, createIcons } from 'lucide';
+import { renderIcons } from '../utils/icons.js';
 import { PDFDocument as PDFLibDocument } from 'pdf-lib';
 
 const duplicateOrganizeState = {
@@ -146,7 +146,7 @@ export async function renderDuplicateOrganizeThumbnails() {
   }
 
   initializePageGridSortable();
-  createIcons({ icons });
+  renderIcons();
   hideLoader();
 }
 

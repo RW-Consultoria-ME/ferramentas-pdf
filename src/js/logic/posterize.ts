@@ -3,7 +3,7 @@ import { downloadFile, parsePageRanges } from '../utils/helpers.js';
 import { state } from '../state.js';
 import { PDFDocument, PageSizes } from 'pdf-lib';
 import * as pdfjsLib from 'pdfjs-dist';
-import { createIcons, icons } from 'lucide';
+import { renderIcons } from '../utils/icons.js';
 
 const posterizeState = {
   pdfJsDoc: null,
@@ -138,7 +138,7 @@ export async function setupPosterizeTool() {
     ['posterize-rows', 'posterize-cols', 'page-range'].forEach((id) => {
       document.getElementById(id).addEventListener('input', drawGridOverlay);
     });
-    createIcons({ icons });
+    renderIcons();
   }
 }
 
